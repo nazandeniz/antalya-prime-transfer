@@ -2,7 +2,15 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+@keyframes shine {
+  0% {
+    left: -35%;
+  }
 
+  100% {
+    left: 135%;
+  }
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

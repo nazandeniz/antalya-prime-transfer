@@ -1,0 +1,35 @@
+import { Card, CardContent } from "@/components/ui/card";
+
+type FAQProps = {
+  t: any;
+};
+
+export default function FAQ({ t }: FAQProps) {
+  return (
+    <section id="faq" className="py-14 bg-white">
+      <div className="max-w-6xl mx-auto px-4">
+
+        <h2 className="text-2xl md:text-3xl font-semibold">
+          {t.faq.title}
+        </h2>
+
+        <div className="mt-6 grid md:grid-cols-2 gap-6">
+          {t.faq.items.map((f: any, i: number) => (
+            <Card key={i} className="rounded-2xl shadow-sm">
+              <CardContent className="p-6">
+                <div className="font-semibold">
+                  {f.q}
+                </div>
+
+                <p className="mt-2 text-slate-600 text-sm">
+                  {f.a}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}
