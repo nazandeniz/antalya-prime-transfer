@@ -64,7 +64,7 @@ export default function Hero({
           <HeroCarousel />
 
           <div className="mt-3 text-xs text-slate-400">
-            Reliable Antalya Airport Transfers • Available 24/7
+            Reliable Antalya Airport Transfer • Available 24/7
           </div>
         </motion.div>
       </div>

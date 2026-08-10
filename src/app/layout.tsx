@@ -14,7 +14,7 @@ const jsonLd = {
     {
       "@type": "LocalBusiness",
       "@id": "https://antalyaprimetransfer.com/#business",
-      name: "Antalya Prime Transfers",
+      name: "Antalya Prime Transfer",
       url: "https://antalyaprimetransfer.com/",
       logo: "https://antalyaprimetransfer.com/logo.png",
       description:
@@ -79,7 +79,7 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": "https://antalyaprimetransfer.com/#organization",
-      name: "Antalya Prime Transfers",
+      name: "Antalya Prime Transfer",
       url: "https://antalyaprimetransfer.com/",
       logo: "https://antalyaprimetransfer.com/logo.png",
     },
@@ -88,7 +88,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": "https://antalyaprimetransfer.com/#website",
       url: "https://antalyaprimetransfer.com/",
-      name: "Antalya Prime Transfers",
+      name: "Antalya Prime Transfer",
       publisher: {
         "@id": "https://antalyaprimetransfer.com/#organization",
       },
@@ -101,23 +101,23 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://antalyaprimetransfer.com"),
 
   title: {
-    default: "Antalya Prime Transfers | Antalya Airport Transfer",
-    template: "%s | Antalya Prime Transfers",
+    default: "Antalya Prime Transfer | Antalya Airport Transfer",
+    template: "%s | Antalya Prime Transfer",
   },
 
   description:
     "Antalya Airport Transfer, VIP Airport Transfer, Hotel Transfer and Private Daily Tours. Fixed prices, flight tracking, professional drivers and comfortable vehicles available 24/7 in Antalya, Belek, Lara, Kemer, Side and Alanya.",
 
-  applicationName: "Antalya Prime Transfers",
+  applicationName: "Antalya Prime Transfer",
 
   authors: [
     {
-      name: "Antalya Prime Transfers",
+      name: "Antalya Prime Transfer",
     },
   ],
 
-  creator: "Antalya Prime Transfers",
-  publisher: "Antalya Prime Transfers",
+  creator: "Antalya Prime Transfer",
+  publisher: "Antalya Prime Transfer",
 
   robots: {
     index: true,
@@ -139,25 +139,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     url: "/",
-    siteName: "Antalya Prime Transfers",
-    title: "Antalya Airport Transfer | Antalya Prime Transfers",
+    siteName: "Antalya Prime Transfer",
+    title: "Antalya Airport Transfer | Antalya Prime Transfer",
     description:
-      "Reliable Antalya Airport Transfers with professional drivers, VIP vehicles and 24/7 private transfer service in Antalya.",
+      "Reliable Antalya Airport Transfer with professional drivers, VIP vehicles and 24/7 private transfer service in Antalya.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Antalya Prime Transfers - Antalya Airport Transfer",
+        alt: "Antalya Prime Transfer - Antalya Airport Transfer",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Antalya Airport Transfer | Antalya Prime Transfers",
+    title: "Antalya Airport Transfer | Antalya Prime Transfer",
     description:
-      "Private Antalya Airport Transfers and VIP Transfers with professional drivers.",
+      "Private Antalya Airport Transfer and VIP Transfer with professional drivers.",
     images: ["/og-image.jpg"],
   },
 
@@ -187,12 +187,7 @@ export default function RootLayout({
       <body className={inter.className}>
         {children}
 
-        <Toaster
-          position="bottom-right"
-          richColors
-          closeButton
-          expand
-        />
+        <Toaster position="bottom-right" richColors closeButton expand />
       </body>
     </html>
   );

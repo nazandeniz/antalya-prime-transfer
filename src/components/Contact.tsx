@@ -62,7 +62,8 @@ export default function Contact({ company, t }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="py-14 bg-slate-50">
+    <section id="contact" className="scroll-mt-[100px] py-16 md:py-20 bg-slate-50"
+>
       <div className="max-w-6xl mx-auto px-4">
         <h2 className="text-2xl md:text-3xl font-semibold">
           {t.contact.title}

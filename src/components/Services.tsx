@@ -6,9 +6,12 @@ type ServicesProps = {
 
 export default function Services({ t }: ServicesProps) {
   return (
-    <section id="services" className="py-14 bg-white">
-      <div className="max-w-6xl mx-auto px-4">
-        <h2 className="text-2xl md:text-3xl font-semibold">
+    <section
+      id="services"
+      className="scroll-mt-[100px] py-16 md:py-20"
+    >
+      <div className="mx-auto max-w-6xl px-4">
+        <h2 className="text-2xl md:text-3xl font-semibold text-center">
           {t.services.title}
         </h2>
 
