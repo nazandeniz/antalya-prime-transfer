@@ -12,6 +12,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import { fleetVehicleSpecs, formatFleetPriceList } from "@/lib/fleet-pricing";
+import type { Language, LandingContent } from "@/lib/content-types";
 
 const company = {
   name: "Antalya Prime Transfer",
@@ -288,10 +289,10 @@ const dict = {
       privacy: "Privacy Policy (coming soon)",
     },
   },
-};
+} satisfies Record<Language, LandingContent>;
 
 type LandingPageProps = {
-  lang: "tr" | "en";
+  lang: Language;
 };
 
 export default function LandingPage({ lang }: LandingPageProps) {
