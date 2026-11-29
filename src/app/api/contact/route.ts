@@ -38,15 +38,28 @@ export async function POST(request: Request) {
     );
   }
 
-  let payload: ContactPayload;
+  let parsedBody: unknown;
   try {
-    payload = (await request.json()) as ContactPayload;
+    parsedBody = await request.json();
   } catch {
     return Response.json(
       { success: false, error: "Invalid request body." },
       { status: 400 },
     );
   }
+
+  if (
+    !parsedBody ||
+    typeof parsedBody !== "object" ||
+    Array.isArray(parsedBody)
+  ) {
+    return Response.json(
+      { success: false, error: "Invalid request body." },
+      { status: 400 },
+    );
+  }
+
+  const payload = parsedBody as ContactPayload;
 
   // Quietly accept honeypot submissions without sending an email.
   if (typeof payload.website === "string" && payload.website.trim()) {

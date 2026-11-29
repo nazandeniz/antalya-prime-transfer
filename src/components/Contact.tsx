@@ -143,9 +143,9 @@ export default function Contact({ company, t, lang }: ContactProps) {
         <div className="mt-8 text-xs text-slate-500">
           <div>{company.name} • {company.city}</div>
           <div>
-            <a className="underline hover:text-[#D4AF37]" href="#">{t.legal.kvkk}</a>
+            <span>{t.legal.kvkk}</span>
             {" • "}
-            <a className="underline hover:text-[#D4AF37]" href="#">{t.legal.privacy}</a>
+            <span>{t.legal.privacy}</span>
             {" — "}{t.legal.note}
           </div>
         </div>

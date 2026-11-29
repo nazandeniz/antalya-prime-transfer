@@ -146,9 +146,9 @@ const dict = {
     legal: {
       note: "*Ücretsiz iptal, araç çıkışına 12 saat kalaya kadar geçerlidir.",
 
-      kvkk: "KVKK Aydınlatma Metni",
+      kvkk: "KVKK Aydınlatma Metni (hazırlanıyor)",
 
-      privacy: "Gizlilik Politikası",
+      privacy: "Gizlilik Politikası (hazırlanıyor)",
     },
   },
 
@@ -283,9 +283,9 @@ const dict = {
     legal: {
       note: "*Free cancellation until 12h before vehicle dispatch.",
 
-      kvkk: "KVKK Notice",
+      kvkk: "Data Protection Notice (coming soon)",
 
-      privacy: "Privacy Policy",
+      privacy: "Privacy Policy (coming soon)",
     },
   },
 };
