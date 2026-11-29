@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowLeftRight, CalendarDays, MapPin, Search, Users } from "lucide-react";
 import { transferLocations } from "@/lib/fleet-pricing";
 
@@ -84,14 +84,11 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
   const [destination, setDestination] = useState("");
   const [passengers, setPassengers] = useState("2");
   const [date, setDate] = useState("");
-  const [minDate, setMinDate] = useState("");
   const [error, setError] = useState("");
 
   const t = copy[lang];
 
-  useEffect(() => {
-    setMinDate(getLocalDateInputValue());
-  }, []);
+  const minDate = getLocalDateInputValue();
 
   const whatsappNumber = useMemo(() => phone.replace(/\D/g, ""), [phone]);
   const getLocationLabel = (value: string) =>
