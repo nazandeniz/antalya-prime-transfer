@@ -9,13 +9,15 @@ import { toast } from "sonner";
 type ContactProps = {
   company: any;
   t: any;
+  lang: "tr" | "en";
 };
 
-export default function Contact({ company, t }: ContactProps) {
+export default function Contact({ company, t, lang }: ContactProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [website, setWebsite] = useState("");
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -25,7 +27,7 @@ export default function Contact({ company, t }: ContactProps) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, website, language: lang }),
       });
       const data = await response.json();
 
@@ -79,11 +81,27 @@ export default function Contact({ company, t }: ContactProps) {
           <Card className="rounded-2xl shadow-sm">
             <CardContent className="p-6">
               <form onSubmit={handleSubmit} className="grid gap-3">
+                <div
+                  aria-hidden="true"
+                  className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden"
+                >
+                  <label htmlFor="contact-website">Leave this field empty</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(event) => setWebsite(event.target.value)}
+                  />
+                </div>
                 <label htmlFor="contact-name" className="text-sm">{t.contact.name}</label>
                 <input
                   id="contact-name"
                   type="text"
                   autoComplete="name"
+                  maxLength={100}
                   required
                   value={name}
                   onChange={(event) => setName(event.target.value)}
@@ -94,6 +112,7 @@ export default function Contact({ company, t }: ContactProps) {
                   id="contact-email"
                   type="email"
                   autoComplete="email"
+                  maxLength={254}
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
@@ -102,6 +121,7 @@ export default function Contact({ company, t }: ContactProps) {
                 <label htmlFor="contact-message" className="text-sm">{t.contact.message}</label>
                 <textarea
                   id="contact-message"
+                  maxLength={5000}
                   required
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}

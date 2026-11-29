@@ -65,3 +65,25 @@ export function formatFleetPriceList(
   lines.push(language === "tr" ? "Başlangıç fiyatlarıdır." : "Starting prices.");
   return lines.join("\n");
 }
+
+export type TransferLocation = {
+  value: string;
+  tr: string;
+  en: string;
+};
+
+/**
+ * All price-listed destinations are generated from the canonical price table.
+ * Kadriye and Boğazkent remain available as quote-only destinations.
+ */
+export const transferLocations: readonly TransferLocation[] = [
+  { value: "Antalya Airport", tr: "Antalya Havalimanı", en: "Antalya Airport" },
+  { value: "Antalya City Center", tr: "Antalya Şehir Merkezi", en: "Antalya City Center" },
+  ...airportPrices.map(({ destination }) => ({
+    value: destination,
+    tr: destination,
+    en: destination,
+  })),
+  { value: "Kadriye", tr: "Kadriye", en: "Kadriye" },
+  { value: "Boğazkent", tr: "Boğazkent", en: "Boğazkent" },
+];

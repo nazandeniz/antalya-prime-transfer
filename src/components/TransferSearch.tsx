@@ -2,43 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { ArrowLeftRight, MapPin, Search, Users } from "lucide-react";
+import { transferLocations } from "@/lib/fleet-pricing";
 
 type TransferSearchProps = {
   phone: string;
   lang: "tr" | "en";
 };
-
-type LocationOption = { value: string; tr: string; en: string };
-
-const locations: LocationOption[] = [
-  { value: "Antalya Airport", tr: "Antalya Havalimanı", en: "Antalya Airport" },
-  { value: "Antalya City Center", tr: "Antalya Şehir Merkezi", en: "Antalya City Center" },
-  { value: "Aksu", tr: "Aksu", en: "Aksu" },
-  { value: "Lara", tr: "Lara", en: "Lara" },
-  { value: "Kundu", tr: "Kundu", en: "Kundu" },
-  { value: "Konyaaltı", tr: "Konyaaltı", en: "Konyaaltı" },
-  { value: "Kepez", tr: "Kepez", en: "Kepez" },
-  { value: "Döşemealtı", tr: "Döşemealtı", en: "Döşemealtı" },
-  { value: "Serik", tr: "Serik", en: "Serik" },
-  { value: "Belek", tr: "Belek", en: "Belek" },
-  { value: "Kadriye", tr: "Kadriye", en: "Kadriye" },
-  { value: "Boğazkent", tr: "Boğazkent", en: "Boğazkent" },
-  { value: "Kemer", tr: "Kemer", en: "Kemer" },
-  { value: "Beldibi", tr: "Beldibi", en: "Beldibi" },
-  { value: "Göynük", tr: "Göynük", en: "Göynük" },
-  { value: "Manavgat", tr: "Manavgat", en: "Manavgat" },
-  { value: "Side", tr: "Side", en: "Side" },
-  { value: "Evrenseki", tr: "Evrenseki", en: "Evrenseki" },
-  { value: "Alanya", tr: "Alanya", en: "Alanya" },
-  { value: "Avsallar", tr: "Avsallar", en: "Avsallar" },
-  { value: "Mahmutlar", tr: "Mahmutlar", en: "Mahmutlar" },
-  { value: "Gazipaşa", tr: "Gazipaşa", en: "Gazipaşa" },
-  { value: "Kaş", tr: "Kaş", en: "Kaş" },
-  { value: "Demre", tr: "Demre", en: "Demre" },
-  { value: "Finike", tr: "Finike", en: "Finike" },
-  { value: "Kumluca", tr: "Kumluca", en: "Kumluca" },
-  { value: "Çıralı", tr: "Çıralı", en: "Çıralı" },
-];
 
 const copy = {
   tr: {
@@ -92,7 +61,7 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
   const t = copy[lang];
   const whatsappNumber = useMemo(() => phone.replace(/\D/g, ""), [phone]);
   const getLocationLabel = (value: string) =>
-    locations.find((location) => location.value === value)?.[lang] ?? value;
+    transferLocations.find((location) => location.value === value)?.[lang] ?? value;
 
   const swapLocations = () => {
     setPickup(destination);
@@ -155,7 +124,7 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
                 className="w-full min-w-0 bg-transparent text-sm font-medium outline-none"
               >
                 <option value="">{t.pickupPlaceholder}</option>
-                {locations.map((location) => (
+                {transferLocations.map((location) => (
                   <option key={location.value} value={location.value}>{location[lang]}</option>
                 ))}
               </select>
@@ -188,7 +157,7 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
                 className="w-full min-w-0 bg-transparent text-sm font-medium outline-none"
               >
                 <option value="">{t.dropoffPlaceholder}</option>
-                {locations.map((location) => (
+                {transferLocations.map((location) => (
                   <option key={location.value} value={location.value}>{location[lang]}</option>
                 ))}
               </select>
@@ -207,7 +176,7 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
                 onChange={(event) => setPassengers(event.target.value)}
                 className="w-full bg-transparent text-sm font-medium outline-none"
               >
-                {Array.from({ length: 7 }, (_, index) => index + 1).map((count) => (
+                {Array.from({ length: 16 }, (_, index) => index + 1).map((count) => (
                   <option key={count} value={String(count)}>
                     {count} {lang === "tr" ? "kişi" : count === 1 ? t.passenger : `${t.passenger}s`}
                   </option>

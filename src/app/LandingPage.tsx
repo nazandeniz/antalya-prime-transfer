@@ -310,7 +310,7 @@ export default function LandingPage({ lang }: LandingPageProps) {
         <Services t={t} />
         <Fleet t={t} lang={lang} />
         <FAQ t={t} />
-        <Contact company={company} t={t} />
+        <Contact company={company} t={t} lang={lang} />
         <WhyChooseUs lang={lang} />
       </main>
       <Footer company={company} lang={lang} />
