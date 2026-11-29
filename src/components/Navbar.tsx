@@ -3,15 +3,12 @@
 import Image from "next/image";
 import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import type { CompanyInfo, LandingContent, Language } from "@/lib/content-types";
 
 type NavbarProps = {
-  company: {
-    name: string;
-    city: string;
-    phone: string;
-  };
-  lang: "tr" | "en";
-  t: any;
+  company: Pick<CompanyInfo, "name" | "city" | "phone">;
+  lang: Language;
+  t: LandingContent;
 };
 
 export default function Navbar({ company, lang, t }: NavbarProps) {
