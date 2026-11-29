@@ -1,7 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
+import type { LandingContent } from "@/lib/content-types";
 
 type ServicesProps = {
-  t: any;
+  t: LandingContent;
 };
 
 export default function Services({ t }: ServicesProps) {
@@ -16,7 +17,7 @@ export default function Services({ t }: ServicesProps) {
         </h2>
 
         <div className="mt-6 grid md:grid-cols-3 gap-6">
-          {t.services.items.map((s: any, i: number) => (
+          {t.services.items.map((s, i) => (
             <Card key={i} className="rounded-2xl shadow-sm">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3">
