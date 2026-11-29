@@ -4,11 +4,12 @@ import { motion } from "framer-motion";
 import { Phone, MessageSquare, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import HeroCarousel from "./HeroCarousel";
+import type { CompanyInfo, LandingContent, Language } from "@/lib/content-types";
 
 type HeroProps = {
-  company: any;
-  t: any;
-  lang: "tr" | "en";
+  company: CompanyInfo;
+  t: LandingContent;
+  lang: Language;
 };
 
 export default function Hero({ company, t, lang }: HeroProps) {
