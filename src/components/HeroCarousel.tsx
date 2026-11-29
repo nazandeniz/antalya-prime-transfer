@@ -84,7 +84,11 @@ function HeroCarousel({ lang }: { lang: "tr" | "en" }) {
     if (startX.current === null) return;
     const dx = e.clientX - startX.current;
     if (Math.abs(dx) > 40) {
-      dx > 0 ? prev() : next();
+      if (dx > 0) {
+        prev();
+      } else {
+        next();
+      }
     }
     startX.current = null;
   };
