@@ -5,11 +5,12 @@ import { Mail, Phone, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
+import type { CompanyInfo, LandingContent, Language } from "@/lib/content-types";
 
 type ContactProps = {
-  company: any;
-  t: any;
-  lang: "tr" | "en";
+  company: CompanyInfo;
+  t: LandingContent;
+  lang: Language;
 };
 
 export default function Contact({ company, t, lang }: ContactProps) {
