@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowLeftRight, MapPin, Search, Users } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeftRight, CalendarDays, MapPin, Search, Users } from "lucide-react";
 import { transferLocations } from "@/lib/fleet-pricing";
 
 type TransferSearchProps = {
@@ -17,6 +17,10 @@ const copy = {
     pickupPlaceholder: "Alış noktası seçin",
     dropoff: "Nereye / Varış",
     dropoffPlaceholder: "Varış noktası seçin",
+    date: "Transfer Tarihi",
+    dateMessage: "Transfer tarihi",
+    dateRequired: "Lütfen transfer tarihini seçin.",
+    datePast: "Geçmiş bir tarih seçemezsiniz.",
     passengers: "Yolcu Sayısı",
     passenger: "Yolcu",
     search: "Ara",
@@ -37,6 +41,10 @@ const copy = {
     pickupPlaceholder: "Select pick-up",
     dropoff: "To / Drop-off",
     dropoffPlaceholder: "Select destination",
+    date: "Transfer Date",
+    dateMessage: "Transfer date",
+    dateRequired: "Please select your transfer date.",
+    datePast: "Please choose today or a future date.",
     passengers: "Passengers",
     passenger: "Passenger",
     search: "Search",
@@ -52,13 +60,39 @@ const copy = {
   },
 };
 
+function getLocalDateInputValue() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function formatTransferDate(value: string, lang: "tr" | "en") {
+  const [year, month, day] = value.split("-").map(Number);
+
+  return new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(year, month - 1, day));
+}
+
 export default function TransferSearch({ phone, lang }: TransferSearchProps) {
   const [pickup, setPickup] = useState("Antalya Airport");
   const [destination, setDestination] = useState("");
   const [passengers, setPassengers] = useState("2");
+  const [date, setDate] = useState("");
+  const [minDate, setMinDate] = useState("");
   const [error, setError] = useState("");
 
   const t = copy[lang];
+
+  useEffect(() => {
+    setMinDate(getLocalDateInputValue());
+  }, []);
+
   const whatsappNumber = useMemo(() => phone.replace(/\D/g, ""), [phone]);
   const getLocationLabel = (value: string) =>
     transferLocations.find((location) => location.value === value)?.[lang] ?? value;
@@ -80,11 +114,22 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
       return;
     }
 
+    if (!date) {
+      setError(t.dateRequired);
+      return;
+    }
+
+    if (minDate && date < minDate) {
+      setError(t.datePast);
+      return;
+    }
+
     const message = [
       t.message,
       "",
       `${t.pickupMessage}: ${getLocationLabel(pickup)}`,
       `${t.dropoffMessage}: ${getLocationLabel(destination)}`,
+      `${t.dateMessage}: ${formatTransferDate(date, lang)}`,
       `${t.passengerMessage}: ${passengers}`,
       "",
       t.priceRequest,
@@ -107,7 +152,7 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
           <p className="mt-1 text-sm text-slate-300">{t.subtitle}</p>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr_170px_auto] md:items-end">
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[1fr_auto_1fr_170px_170px_auto] xl:items-end">
           <label className="block rounded-xl bg-white px-4 py-3 text-slate-800">
             <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               {t.pickup}
@@ -161,6 +206,27 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
                   <option key={location.value} value={location.value}>{location[lang]}</option>
                 ))}
               </select>
+            </span>
+          </label>
+
+          <label className="block rounded-xl bg-white px-4 py-3 text-slate-800">
+            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              {t.date}
+            </span>
+            <span className="flex items-center gap-2">
+              <CalendarDays className="h-5 w-5 shrink-0 text-[#B58A32]" />
+              <input
+                type="date"
+                aria-label={t.date}
+                value={date}
+                min={minDate}
+                required
+                onChange={(event) => {
+                  setDate(event.target.value);
+                  setError("");
+                }}
+                className="w-full min-w-0 bg-transparent text-sm font-medium outline-none"
+              />
             </span>
           </label>
 
