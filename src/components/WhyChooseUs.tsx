@@ -5,7 +5,7 @@ import {
   ShieldCheck,
   Clock3,
   Plane,
-  BadgeEuro,
+  BadgeCheck,
   Baby,
   Headphones,
 } from "lucide-react";
@@ -41,7 +41,7 @@ const content = {
           "Havalimanı transferleri ve özel turlar için gece ve gündüz 7/24 hizmetinizdeyiz.",
       },
       {
-        icon: BadgeEuro,
+        icon: BadgeCheck,
         title: "Sabit Fiyatlar",
         description:
           "Gizli ücret yok. Rezervasyon sırasında gördüğünüz fiyat, ödeyeceğiniz fiyattır.",
@@ -87,7 +87,7 @@ const content = {
           "Available day and night for airport transfers and private tours.",
       },
       {
-        icon: BadgeEuro,
+        icon: BadgeCheck,
         title: "Fixed Prices",
         description:
           "No hidden fees. The price you book is the price you pay.",

@@ -49,9 +49,22 @@ const PHOTOS = [
   },
 ];
 
-function HeroCarousel() {
+function HeroCarousel({ lang }: { lang: "tr" | "en" }) {
   const [index, setIndex] = React.useState(0);
   const len = PHOTOS.length;
+  const controls = lang === "tr"
+    ? { previous: "Önceki görsel", next: "Sonraki görsel", slide: "Slayta git" }
+    : { previous: "Previous image", next: "Next image", slide: "Go to slide" };
+  const turkishAlt = [
+    "Havalimanı transfer aracı",
+    "Aile havalimanı transferi",
+    "Geniş minivan iç mekânı",
+    "Grup transfer aracı",
+    "Premium araç dış görünümü",
+    "Konforlu araç içi detayları",
+    "Lüks havalimanı transferi",
+    "Antalya Kemer lüks transferi",
+  ];
 
   // autoplay (4s)
   React.useEffect(() => {
@@ -96,7 +109,7 @@ function HeroCarousel() {
         >
           <Image
             src={p.src}
-            alt={p.alt}
+            alt={lang === "tr" ? turkishAlt[i] : p.alt}
             fill
             priority={i === 0}
             className="object-cover object-center select-none"
@@ -108,14 +121,14 @@ function HeroCarousel() {
       {/* arrows */}
       <button
         onClick={prev}
-        aria-label="Previous"
+        aria-label={controls.previous}
         className="absolute left-3 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/80 hover:bg-white px-3 py-2 text-slate-700"
       >
         ‹
       </button>
       <button
         onClick={next}
-        aria-label="Next"
+        aria-label={controls.next}
         className="absolute right-3 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/80 hover:bg-white px-3 py-2 text-slate-700"
       >
         ›
@@ -127,7 +140,7 @@ function HeroCarousel() {
           <button
             key={i}
             onClick={() => setIndex(i)}
-            aria-label={`Go to slide ${i + 1}`}
+            aria-label={`${controls.slide} ${i + 1}`}
             className={`h-2 w-2 rounded-full transition ${
               i === index ? "bg-white" : "bg-white/50 hover:bg-white/80"
             }`}

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import EnglishLanding from "./EnglishLanding";
+import LandingPage from "../LandingPage";
 
 export const metadata: Metadata = {
-  title: "Antalya Airport Transfer & Private VIP Transfers",
+  title: "Antalya Airport Transfer & VIP Vehicles | Antalya Prime Transfer",
   description:
-    "Request a private Antalya Airport transfer to Belek, Side, Alanya, Kemer, Lara and nearby destinations. Choose your pick-up and drop-off locations and contact our team on WhatsApp.",
+    "Request an Antalya Airport transfer and view the same vehicle options and TL starting prices as our Turkish page. Routes include Belek, Side, Alanya, Kemer, Lara and 29 destinations.",
   alternates: {
     canonical: "/en/",
     languages: {
       "tr-TR": "/",
-      "en": "/en/",
+      en: "/en/",
     },
   },
   openGraph: {
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     siteName: "Antalya Prime Transfer",
     title: "Antalya Airport Transfer | Antalya Prime Transfer",
     description:
-      "Choose your route and request a private airport transfer in Antalya. Availability and final price confirmed by our team.",
+      "Choose a route, compare the same vehicle options and TL starting prices, and request your private Antalya transfer on WhatsApp.",
   },
 };
 
 export default function EnglishPage() {
-  return <EnglishLanding />;
+  return <LandingPage lang="en" />;
 }
