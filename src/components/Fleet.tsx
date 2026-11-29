@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import type { LandingContent, Language } from "@/lib/content-types";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   ChevronRight,
@@ -10,8 +12,8 @@ import {
 } from "lucide-react";
 
 type FleetProps = {
-  t: any;
-  lang: "tr" | "en";
+  t: LandingContent;
+  lang: Language;
 };
 
 const carImages: Record<string, string[]> = {
@@ -102,7 +104,7 @@ export default function Fleet({ t, lang }: FleetProps) {
           </div>
 
           <div className="mt-8 grid md:grid-cols-3 gap-6">
-            {t.fleet.cars.map((c: any, i: number) => {
+            {t.fleet.cars.map((c, i) => {
               const carName = c.name.toLowerCase();
               let carKey = "";
 
@@ -187,9 +189,11 @@ export default function Fleet({ t, lang }: FleetProps) {
             </button>
 
             <div className="relative overflow-hidden rounded-2xl bg-black">
-              <img
+              <Image
                 src={currentImages[activeImage]}
                 alt={lang === "tr" ? "Antalya Prime Transfer araç görseli" : "Antalya Prime Transfer vehicle"}
+                width={1600}
+                height={1200}
                 className="w-full max-h-[75vh] object-contain rounded-2xl"
               />
 
@@ -227,9 +231,11 @@ export default function Fleet({ t, lang }: FleetProps) {
                         : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   >
-                    <img
+                    <Image
                       src={image}
                       alt={lang === "tr" ? `Araç görseli ${index + 1}` : `Vehicle image ${index + 1}`}
+                      width={96}
+                      height={64}
                       className="w-full h-full object-cover"
                     />
                   </button>
