@@ -12,7 +12,6 @@ type NavbarProps = {
   };
   lang: "tr" | "en";
   t: any;
-  setLang: React.Dispatch<React.SetStateAction<"tr" | "en">>;
 };
 
 export default function Navbar({ company, lang, t }: NavbarProps) {
