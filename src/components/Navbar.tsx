@@ -29,6 +29,7 @@ export default function Navbar({ company, lang, t }: NavbarProps) {
             width={215}
             height={60}
             priority
+            className="h-[60px] w-auto"
           />
         </a>
 
