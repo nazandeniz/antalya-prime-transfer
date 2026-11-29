@@ -1,7 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
+import type { LandingContent } from "@/lib/content-types";
 
 type FAQProps = {
-  t: any;
+  t: LandingContent;
 };
 
 export default function FAQ({ t }: FAQProps) {
@@ -16,7 +17,7 @@ export default function FAQ({ t }: FAQProps) {
         </h2>
 
         <div className="mt-6 grid md:grid-cols-2 gap-6">
-          {t.faq.items.map((f: any, i: number) => (
+          {t.faq.items.map((f, i) => (
             <Card key={i} className="rounded-2xl shadow-sm">
               <CardContent className="p-6">
                 <div className="font-semibold">

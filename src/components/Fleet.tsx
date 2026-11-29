@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import type { LandingContent, Language } from "@/lib/content-types";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   ChevronRight,
@@ -10,7 +12,8 @@ import {
 } from "lucide-react";
 
 type FleetProps = {
-  t: any;
+  t: LandingContent;
+  lang: Language;
 };
 
 const carImages: Record<string, string[]> = {
@@ -34,7 +37,7 @@ const carImages: Record<string, string[]> = {
   ],
 };
 
-export default function Fleet({ t }: FleetProps) {
+export default function Fleet({ t, lang }: FleetProps) {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
   const [selectedCar, setSelectedCar] = useState<string | null>(null);
@@ -101,7 +104,7 @@ export default function Fleet({ t }: FleetProps) {
           </div>
 
           <div className="mt-8 grid md:grid-cols-3 gap-6">
-            {t.fleet.cars.map((c: any, i: number) => {
+            {t.fleet.cars.map((c, i) => {
               const carName = c.name.toLowerCase();
               let carKey = "";
 
@@ -135,7 +138,7 @@ export default function Fleet({ t }: FleetProps) {
                       <div className="font-semibold text-lg text-slate-900">
                         {c.name}
                       </div>
-                      <div className="flex gap-1 text-amber-500 shrink-0" aria-label="5 star rating">
+                      <div className="flex gap-1 text-amber-500 shrink-0" aria-label={t.fleet.ratingLabel}>
                         {[...Array(5)].map((_, starIndex) => (
                           <Star key={starIndex} className="w-4 h-4 fill-current" />
                         ))}
@@ -179,23 +182,25 @@ export default function Fleet({ t }: FleetProps) {
           <div className="relative w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={closeGallery}
-              aria-label="Close gallery"
+              aria-label={lang === "tr" ? "Galeriyi kapat" : "Close gallery"}
               className="absolute right-2 top-2 z-20 w-11 h-11 rounded-full bg-white/10 backdrop-blur-md text-white flex items-center justify-center hover:bg-white/20 transition"
             >
               <X className="w-6 h-6" />
             </button>
 
             <div className="relative overflow-hidden rounded-2xl bg-black">
-              <img
+              <Image
                 src={currentImages[activeImage]}
-                alt="Antalya Prime Transfer vehicle"
+                alt={lang === "tr" ? "Antalya Prime Transfer araç görseli" : "Antalya Prime Transfer vehicle"}
+                width={1600}
+                height={1200}
                 className="w-full max-h-[75vh] object-contain rounded-2xl"
               />
 
               {currentImages.length > 1 && (
                 <button
                   onClick={previousImage}
-                  aria-label="Previous image"
+                  aria-label={lang === "tr" ? "Önceki görsel" : "Previous image"}
                   className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/40 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/60 transition"
                 >
                   <ChevronLeft className="w-6 h-6" />
@@ -205,7 +210,7 @@ export default function Fleet({ t }: FleetProps) {
               {currentImages.length > 1 && (
                 <button
                   onClick={nextImage}
-                  aria-label="Next image"
+                  aria-label={lang === "tr" ? "Sonraki görsel" : "Next image"}
                   className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/40 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/60 transition"
                 >
                   <ChevronRight className="w-6 h-6" />
@@ -219,16 +224,18 @@ export default function Fleet({ t }: FleetProps) {
                   <button
                     key={image}
                     onClick={() => setActiveImage(index)}
-                    aria-label={`View image ${index + 1}`}
+                    aria-label={lang === "tr" ? `Görseli görüntüle ${index + 1}` : `View image ${index + 1}`}
                     className={`shrink-0 w-24 h-16 overflow-hidden rounded-lg border-2 transition ${
                       activeImage === index
                         ? "border-amber-400"
                         : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   >
-                    <img
+                    <Image
                       src={image}
-                      alt={`Vehicle image ${index + 1}`}
+                      alt={lang === "tr" ? `Araç görseli ${index + 1}` : `Vehicle image ${index + 1}`}
+                      width={96}
+                      height={64}
                       className="w-full h-full object-cover"
                     />
                   </button>
