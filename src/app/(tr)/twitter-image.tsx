@@ -1,0 +1,10 @@
+import { createSocialImage } from "@/lib/social-image";
+
+export const runtime = "edge";
+export const alt = "Antalya Prime Transfer – Antalya Havalimanı özel transfer hizmetleri";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
+
+export default function TwitterImage() {
+  return createSocialImage("tr");
+}
