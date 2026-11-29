@@ -133,6 +133,10 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: "/",
+    languages: {
+      "tr-TR": "/",
+      en: "/en/",
+    },
   },
 
   openGraph: {
