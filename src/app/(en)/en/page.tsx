@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LandingPage from "../../LandingPage";
 
 export const metadata: Metadata = {
-  title: "Antalya Airport Transfer and VIP Vehicles",
+  title: "Antalya Airport Transfer",
   description:
     "Book an Antalya Airport transfer and view the same vehicle options and TL starting prices for 29 destinations, including Belek, Side, Alanya, Kemer and Lara.",
   alternates: {
@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/en/",
     siteName: "Antalya Prime Transfer",
-    title: "Antalya Airport Transfer and VIP Vehicles",
+    title: "Antalya Airport Transfer",
     description:
       "Choose your route, view vehicle options and TL starting prices, and request your private Antalya transfer on WhatsApp.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Antalya Airport Transfer and VIP Vehicles",
+    title: "Antalya Airport Transfer",
     description:
       "Private Antalya airport transfers, VIP vehicles and daily tours.",
   },

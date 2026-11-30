@@ -138,7 +138,11 @@ export default function Fleet({ t, lang }: FleetProps) {
                       <div className="font-semibold text-lg text-slate-900">
                         {c.name}
                       </div>
-                      <div className="flex gap-1 text-amber-500 shrink-0" aria-label={t.fleet.ratingLabel}>
+                      <div
+                        role="img"
+                        aria-label={t.fleet.ratingLabel}
+                        className="flex gap-1 text-amber-500 shrink-0"
+                      >
                         {[...Array(5)].map((_, starIndex) => (
                           <Star key={starIndex} className="w-4 h-4 fill-current" />
                         ))}
@@ -161,7 +165,7 @@ export default function Fleet({ t, lang }: FleetProps) {
                     </div>
 
                     {hasGallery && (
-                      <div className="mt-5 flex items-center justify-between text-sm font-semibold text-amber-600 transition-colors group-hover:text-amber-500">
+                      <div className="mt-5 flex items-center justify-between text-sm font-semibold text-amber-700 transition-colors group-hover:text-amber-800">
                         <span>{t.fleet.viewImages}</span>
                         <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                       </div>

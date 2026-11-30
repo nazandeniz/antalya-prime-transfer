@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Phone, MessageSquare, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import HeroCarousel from "./HeroCarousel";
@@ -16,18 +13,14 @@ export default function Hero({ company, t, lang }: HeroProps) {
   return (
     <section className="relative">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div>
           <h1 className="text-3xl font-bold leading-tight md:text-5xl">
             {t.hero.title}
           </h1>
           <p className="mt-4 text-lg text-slate-600">{t.hero.subtitle}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={company.whatsapp} target="_blank" rel="noreferrer">
-              <Button className="flex items-center gap-2 bg-[#25D366] text-white hover:bg-[#1ebe5d]">
+              <Button className="flex items-center gap-2 bg-[#168A42] text-white hover:bg-[#116F36]">
                 <MessageSquare className="h-4 w-4" />
                 {t.hero.cta1}
               </Button>
@@ -47,16 +40,12 @@ export default function Hero({ company, t, lang }: HeroProps) {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
+        <div>
           <HeroCarousel lang={lang} />
-          <div className="mt-3 text-xs text-slate-400">{t.hero.caption}</div>
-        </motion.div>
+          <div className="mt-3 text-xs text-slate-500">{t.hero.caption}</div>
+        </div>
       </div>
     </section>
   );
