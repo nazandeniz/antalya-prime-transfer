@@ -8,6 +8,7 @@ import TransferSearch from "@/components/TransferSearch";
 import Services from "@/components/Services";
 import Fleet from "@/components/Fleet";
 import FAQ from "@/components/FAQ";
+import DestinationLinks from "@/components/DestinationLinks";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import WhyChooseUs from "@/components/WhyChooseUs";
@@ -31,6 +32,7 @@ const dict = {
       faq: "SSS",
       contact: "İletişim",
       whyChooseUs: "Neden Bizi Tercih Etmelisiniz?",
+      destinations: "Destinasyonlar",
     },
 
     hero: {
@@ -160,6 +162,7 @@ const dict = {
       faq: "FAQ",
       contact: "Contact",
       whyChooseUs: "Why Choose Us",
+      destinations: "Destinations",
     },
 
     hero: {
@@ -309,6 +312,7 @@ export default function LandingPage({ lang }: LandingPageProps) {
         <Hero company={company} t={t} lang={lang} />
         <TransferSearch phone={company.phone} lang={lang} />
         <Services t={t} />
+        <DestinationLinks lang={lang} />
         <Fleet t={t} lang={lang} />
         <FAQ t={t} />
         <Contact company={company} t={t} lang={lang} />

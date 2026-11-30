@@ -17,6 +17,7 @@ export type LandingContent = {
     faq: string;
     contact: string;
     whyChooseUs: string;
+    destinations: string;
   };
   hero: {
     title: string;

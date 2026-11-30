@@ -30,12 +30,12 @@ export default function Navbar({ company, lang, t }: NavbarProps) {
           />
         </a>
 
-        <nav className="hidden items-center gap-8 text-[15px] font-medium text-neutral-700 md:flex">
+        <nav className="hidden items-center gap-6 text-[15px] font-medium text-neutral-700 lg:flex">
           <a href="#services" className="transition-colors hover:text-[#D4AF37]">{t.nav.services}</a>
+          <a href="#destinations" className="transition-colors hover:text-[#D4AF37]">{t.nav.destinations}</a>
           <a href="#fleet" className="transition-colors hover:text-[#D4AF37]">{t.nav.fleet}</a>
           <a href="#faq" className="transition-colors hover:text-[#D4AF37]">{t.nav.faq}</a>
           <a href="#contact" className="transition-colors hover:text-[#D4AF37]">{t.nav.contact}</a>
-          <a href="#why-choose-us" className="transition-colors hover:text-[#D4AF37]">{t.nav.whyChooseUs}</a>
         </nav>
 
         <div className="flex items-center gap-3">
