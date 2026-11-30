@@ -48,6 +48,19 @@ const airportPrices: readonly AirportPriceRow[] = [
   { destination: 'Kaş', vito: 7400, maybach: 9400, minibus: 11200 },
 ];
 
+
+/** Read route landing-page prices from the same canonical table used by the homepage. */
+export function getAirportDestinationPrices(
+  destination: string,
+): Record<FleetVehicleKey, number> {
+  const row = airportPrices.find((item) => item.destination === destination);
+  if (!row) {
+    throw new Error(`No canonical airport transfer prices found for destination: ${destination}`);
+  }
+
+  return { vito: row.vito, maybach: row.maybach, minibus: row.minibus };
+}
+
 export function formatFleetPriceList(
   vehicle: FleetVehicleKey,
   language: SiteLanguage,
