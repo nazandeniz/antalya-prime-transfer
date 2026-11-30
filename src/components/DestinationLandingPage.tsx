@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, MessageCircle } from "lucide-react";
 import { destinations } from "@/lib/destinations";
+import { fleetVehicleSpecs, type FleetVehicleKey } from "@/lib/fleet-pricing";
 import type { Destination } from "@/lib/destinations";
 
 type DestinationLandingPageProps = {
@@ -8,11 +9,11 @@ type DestinationLandingPageProps = {
   lang: "tr" | "en";
 };
 
-const vehicleDetails = [
-  { key: "vito", trName: "Vito Minivan", enName: "Vito Minivan", passengers: "1–6", luggage: 6 },
-  { key: "maybach", trName: "Maybach", enName: "Maybach", passengers: "1–4", luggage: 6 },
-  { key: "minibus", trName: "Minibüs", enName: "Minibus", passengers: "1–16", luggage: 12 },
-] as const;
+const vehicleDetails: { key: FleetVehicleKey; trName: string; enName: string }[] = [
+  { key: "vito", trName: "Vito Minivan", enName: "Vito Minivan" },
+  { key: "maybach", trName: "Maybach", enName: "Maybach" },
+  { key: "minibus", trName: "Minibüs", enName: "Minibus" },
+];
 
 export default function DestinationLandingPage({ destination, lang }: DestinationLandingPageProps) {
   const isEnglish = lang === "en";
@@ -82,16 +83,19 @@ export default function DestinationLandingPage({ destination, lang }: Destinatio
                 </tr>
               </thead>
               <tbody>
-                {vehicleDetails.map((vehicle) => (
+                {vehicleDetails.map((vehicle) => {
+                  const specs = fleetVehicleSpecs[vehicle.key];
+                  return (
                   <tr key={vehicle.key} className="border-t border-slate-100">
                     <th scope="row" className="px-4 py-4 font-medium text-slate-900">{isEnglish ? vehicle.enName : vehicle.trName}</th>
-                    <td className="px-4 py-4 text-slate-600">{vehicle.passengers}</td>
-                    <td className="px-4 py-4 text-slate-600">{vehicle.luggage}</td>
+                    <td className="px-4 py-4 text-slate-600">{specs.passengers}</td>
+                    <td className="px-4 py-4 text-slate-600">{specs.suitcases}</td>
                     <td className="px-4 py-4 text-right font-semibold text-slate-900">
                       {new Intl.NumberFormat(isEnglish ? "en-US" : "tr-TR").format(destination.prices[vehicle.key])} TL
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
