@@ -29,7 +29,7 @@ export default function DestinationLandingPage({ destination, lang }: Destinatio
           <Link href={isEnglish ? "/en/" : "/"} className="font-semibold text-slate-900">
             Antalya Prime Transfer
           </Link>
-          <Link href={isEnglish ? "/" : "/en/"} hrefLang={isEnglish ? "tr" : "en"} className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium hover:border-[#D4AF37]">
+          <Link href={isEnglish ? `/${destination.trSlug}/` : `/en/${destination.enSlug}/`} hrefLang={isEnglish ? "tr" : "en"} className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium hover:border-[#D4AF37]">
             {isEnglish ? "Türkçe" : "English"}
           </Link>
         </div>
