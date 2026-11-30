@@ -1,4 +1,4 @@
-import type { FleetVehicleKey } from "@/lib/fleet-pricing";
+import { getAirportDestinationPrices, type FleetVehicleKey } from "@/lib/fleet-pricing";
 
 export type Destination = {
   key: string;
@@ -30,7 +30,7 @@ export const destinations: Destination[] = [
     region: "Serik, Antalya",
     trSlug: "antalya-havalimani-belek-transfer",
     enSlug: "antalya-airport-to-belek-transfer",
-    prices: { vito: 2200, maybach: 2700, minibus: 3600 },
+    prices: getAirportDestinationPrices("Belek"),
     tr: {
       title: "Antalya Havalimanı Belek Transfer",
       description: "Antalya Havalimanı Belek transfer seçenekleri, Vito, VIP ve minibüs araçlarının başlangıç fiyatları. Özel transfer teklifinizi WhatsApp üzerinden isteyin.",
@@ -68,7 +68,7 @@ export const destinations: Destination[] = [
     region: "Manavgat, Antalya",
     trSlug: "antalya-havalimani-side-transfer",
     enSlug: "antalya-airport-to-side-transfer",
-    prices: { vito: 2900, maybach: 3600, minibus: 4800 },
+    prices: getAirportDestinationPrices("Side"),
     tr: {
       title: "Antalya Havalimanı Side Transfer",
       description: "Antalya Havalimanı Side transfer hizmeti için Vito, VIP ve minibüs başlangıç fiyatlarını inceleyin. Özel transfer teklifinizi WhatsApp'tan alın.",
@@ -106,7 +106,7 @@ export const destinations: Destination[] = [
     region: "Antalya",
     trSlug: "antalya-havalimani-lara-transfer",
     enSlug: "antalya-airport-to-lara-transfer",
-    prices: { vito: 1600, maybach: 2100, minibus: 2400 },
+    prices: getAirportDestinationPrices("Lara"),
     tr: {
       title: "Antalya Havalimanı Lara Transfer",
       description: "Antalya Havalimanı Lara transfer için özel araç seçenekleri ve başlangıç fiyatları. Vito, Maybach ve minibüs teklifinizi alın.",
@@ -144,7 +144,7 @@ export const destinations: Destination[] = [
     region: "Antalya",
     trSlug: "antalya-havalimani-kemer-transfer",
     enSlug: "antalya-airport-to-kemer-transfer",
-    prices: { vito: 2500, maybach: 3100, minibus: 4200 },
+    prices: getAirportDestinationPrices("Kemer"),
     tr: {
       title: "Antalya Havalimanı Kemer Transfer",
       description: "Antalya Havalimanı Kemer transfer seçenekleri ve Vito, Maybach, minibüs başlangıç fiyatları. Özel transfer teklifinizi isteyin.",
@@ -182,7 +182,7 @@ export const destinations: Destination[] = [
     region: "Antalya",
     trSlug: "antalya-havalimani-alanya-transfer",
     enSlug: "antalya-airport-to-alanya-transfer",
-    prices: { vito: 4600, maybach: 5500, minibus: 7200 },
+    prices: getAirportDestinationPrices("Alanya"),
     tr: {
       title: "Antalya Havalimanı Alanya Transfer",
       description: "Antalya Havalimanı Alanya transfer hizmeti için Vito, Maybach ve minibüs başlangıç fiyatları. Özel transfer teklifinizi WhatsApp'tan alın.",
