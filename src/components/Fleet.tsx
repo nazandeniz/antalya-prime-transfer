@@ -159,9 +159,12 @@ export default function Fleet({ t, lang }: FleetProps) {
                     </ul>
 
                     <div className="mt-5 rounded-xl bg-slate-50 border border-slate-100 p-4">
-                      <p className="whitespace-pre-line text-sm leading-6 text-slate-800">
-                        {c.price}
-                      </p>
+                      <details className="text-sm">
+                        <summary className="cursor-pointer font-semibold text-slate-800 underline decoration-dotted underline-offset-4">
+                          {lang === "tr" ? "Tüm rota başlangıç fiyatlarını gör" : lang === "de" ? "Alle Routenpreise anzeigen" : lang === "ru" ? "Показать цены по всем маршрутам" : "View starting prices for all routes"}
+                        </summary>
+                        <p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-700">{c.price}</p>
+                      </details>
                     </div>
 
                     {hasGallery && (
