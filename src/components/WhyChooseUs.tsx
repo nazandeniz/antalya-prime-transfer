@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { Language } from "@/lib/content-types";
 import {
   ShieldCheck,
   Clock3,
