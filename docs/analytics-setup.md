@@ -1,6 +1,6 @@
 # GA4 conversion tracking
 
-The site includes optional Google Analytics 4 integration and event tracking.
+The site includes optional Google Analytics 4 integration and event tracking. The GA4 script is not loaded until the visitor accepts analytics cookies; a localized consent banner is shown when the Measurement ID is configured.
 
 ## Vercel configuration
 
@@ -12,7 +12,7 @@ The site includes optional Google Analytics 4 integration and event tracking.
    - Environments: Production, Preview (and Development if needed)
 4. Redeploy the site.
 
-If the variable is absent, the analytics script does not load.
+If the variable is absent, neither the analytics script nor the analytics consent banner is shown. Visitors can reject analytics and continue using the site without GA4.
 
 ## Events implemented
 
