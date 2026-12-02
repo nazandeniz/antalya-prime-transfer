@@ -23,7 +23,7 @@ export default function Navbar({ company, lang, t }: NavbarProps) {
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-[82px] max-w-7xl items-center justify-between px-4 sm:px-6">
         <a
-          href={lang === "en" ? "/en/" : "/"}
+          href={lang === "tr" ? "/" : `/${lang}/`}
           className="flex items-center transition-transform duration-300 hover:scale-[1.02]"
           aria-label={company.name}
         >
