@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DestinationLandingPage from "@/components/DestinationLandingPage";
-import { destinations, getDestinationBySlug } from "@/lib/destinations";
+import { destinations } from "@/lib/destinations";
 import { getDestinationLocale, getDestinationSlug } from "@/lib/destination-locales";
 
 export const dynamicParams = false;
