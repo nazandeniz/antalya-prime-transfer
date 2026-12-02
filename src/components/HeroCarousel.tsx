@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import type { Language } from "@/lib/content-types";
 import Image from "next/image";
 
 import transport from "../img/transport.jpeg";
@@ -23,12 +24,15 @@ const PHOTOS = [
   { src: transport1, alt: "Luxury Antalya Kemer transfer", trAlt: "Antalya Kemer lüks transferi" },
 ];
 
-function HeroCarousel({ lang }: { lang: "tr" | "en" }) {
+function HeroCarousel({ lang }: { lang: Language }) {
   const [index, setIndex] = React.useState(0);
   const len = PHOTOS.length;
-  const controls = lang === "tr"
-    ? { previous: "Önceki görsel", next: "Sonraki görsel", slide: "Slayta git" }
-    : { previous: "Previous image", next: "Next image", slide: "Go to slide" };
+  const controls = {
+    tr: { previous: "Önceki görsel", next: "Sonraki görsel", slide: "Slayta git" },
+    en: { previous: "Previous image", next: "Next image", slide: "Go to slide" },
+    de: { previous: "Vorheriges Bild", next: "Nächstes Bild", slide: "Zu Bild" },
+    ru: { previous: "Предыдущее фото", next: "Следующее фото", slide: "Перейти к фото" },
+  }[lang];
 
   React.useEffect(() => {
     const id = window.setInterval(() => setIndex((i) => (i + 1) % len), 5000);
