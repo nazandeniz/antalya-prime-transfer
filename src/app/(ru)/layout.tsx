@@ -11,7 +11,7 @@ export default function RussianRootLayout({ children }: Readonly<{ children: Rea
     <html lang="ru">
       <body className={inter.className}>
         {children}
-        <GoogleAnalytics />
+        <GoogleAnalytics lang="ru" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c") }} />
         <Toaster position="bottom-right" richColors closeButton expand />
       </body>
