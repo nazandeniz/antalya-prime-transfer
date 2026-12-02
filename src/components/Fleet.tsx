@@ -148,9 +148,11 @@ export default function Fleet({ t, lang }: FleetProps) {
 
                     <div className="mt-5 rounded-xl bg-slate-50 border border-slate-100 p-4">
                       <details className="text-sm" onClick={(event) => event.stopPropagation()}>
-                        <p className="font-semibold text-slate-900">{c.price.split("\n")[0]}</p>
-                        <summary className="mt-2 cursor-pointer font-semibold text-slate-700 underline decoration-dotted underline-offset-4">
-                          {lang === "tr" ? "Tüm rota fiyatlarını gör" : lang === "de" ? "Alle Routenpreise anzeigen" : lang === "ru" ? "Показать цены по всем маршрутам" : "View all route prices"}
+                        <summary className="cursor-pointer list-inside font-semibold text-slate-900 underline decoration-dotted underline-offset-4">
+                          <span className="block">{c.price.split("\n")[0]}</span>
+                          <span className="mt-2 block text-xs font-medium text-slate-600">
+                            {lang === "tr" ? "Tüm rota fiyatlarını gör" : lang === "de" ? "Alle Routenpreise anzeigen" : lang === "ru" ? "Показать цены по всем маршрутам" : "View all route prices"}
+                          </span>
                         </summary>
                         <p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-700">{c.price}</p>
                       </details>
