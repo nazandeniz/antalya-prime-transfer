@@ -11,7 +11,7 @@ export default function GermanRootLayout({ children }: Readonly<{ children: Reac
     <html lang="de">
       <body className={inter.className}>
         {children}
-        <GoogleAnalytics />
+        <GoogleAnalytics lang="de" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c") }} />
         <Toaster position="bottom-right" richColors closeButton expand />
       </body>
