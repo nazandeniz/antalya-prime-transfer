@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import LandingPage from "../LandingPage";
+import LandingPage from "../../LandingPage";
 
 export const metadata: Metadata = {
   title: "Трансфер из аэропорта Антальи | Antalya Prime Transfer",
