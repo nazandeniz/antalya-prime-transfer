@@ -3,10 +3,11 @@
 import { useMemo, useState } from "react";
 import { ArrowLeftRight, CalendarDays, MapPin, Search, Users } from "lucide-react";
 import { transferLocations } from "@/lib/fleet-pricing";
+import type { Language } from "@/lib/content-types";
 
 type TransferSearchProps = {
   phone: string;
-  lang: "tr" | "en";
+  lang: Language;
 };
 
 const copy = {
@@ -58,6 +59,29 @@ const copy = {
     priceRequest: "Please share availability and the total price.",
     swap: "Swap pick-up and drop-off locations",
   },
+  de: {
+    title: "Finden Sie Ihren Transfer", subtitle: "Wählen Sie Ihre Route und fordern Sie ein persönliches Angebot an.",
+    pickup: "Abholort", pickupPlaceholder: "Abholort auswählen", dropoff: "Zielort", dropoffPlaceholder: "Zielort auswählen",
+    date: "Transferdatum", dateMessage: "Transferdatum", dateRequired: "Bitte wählen Sie ein Transferdatum.",
+    datePast: "Bitte wählen Sie heute oder ein zukünftiges Datum.", passengers: "Fahrgäste", passenger: "Fahrgast",
+    search: "Angebot anfragen", required: "Bitte wählen Sie Abhol- und Zielort.", same: "Abhol- und Zielort müssen unterschiedlich sein.",
+    note: "Ihre Anfrage wird über WhatsApp gesendet. Verfügbarkeit und Gesamtpreis werden von unserem Team bestätigt.",
+    message: "Guten Tag, ich möchte einen privaten Transfer anfragen.", pickupMessage: "Abholort", dropoffMessage: "Zielort",
+    passengerMessage: "Fahrgäste", priceRequest: "Bitte teilen Sie mir die Verfügbarkeit und den Gesamtpreis mit.",
+    swap: "Abhol- und Zielort tauschen",
+  },
+  ru: {
+    title: "Заказать трансфер", subtitle: "Выберите маршрут и запросите индивидуальное предложение.",
+    pickup: "Место отправления", pickupPlaceholder: "Выберите место отправления", dropoff: "Место назначения",
+    dropoffPlaceholder: "Выберите место назначения", date: "Дата трансфера", dateMessage: "Дата трансфера",
+    dateRequired: "Пожалуйста, выберите дату трансфера.", datePast: "Выберите сегодняшнюю или будущую дату.",
+    passengers: "Пассажиры", passenger: "Пассажир", search: "Запросить цену",
+    required: "Выберите место отправления и назначения.", same: "Места отправления и назначения должны отличаться.",
+    note: "Запрос будет отправлен через WhatsApp. Наличие автомобиля и итоговую стоимость подтвердит наша команда.",
+    message: "Здравствуйте! Хочу запросить индивидуальный трансфер.", pickupMessage: "Откуда", dropoffMessage: "Куда",
+    passengerMessage: "Количество пассажиров", priceRequest: "Пожалуйста, сообщите о наличии автомобиля и полной стоимости.",
+    swap: "Поменять местами отправление и назначение",
+  },
 };
 
 function getLocalDateInputValue() {
@@ -69,10 +93,10 @@ function getLocalDateInputValue() {
   return `${year}-${month}-${day}`;
 }
 
-function formatTransferDate(value: string, lang: "tr" | "en") {
+function formatTransferDate(value: string, lang: Language) {
   const [year, month, day] = value.split("-").map(Number);
 
-  return new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-GB", {
+  return new Intl.DateTimeFormat(({ tr: "tr-TR", en: "en-GB", de: "de-DE", ru: "ru-RU" })[lang], {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -241,7 +265,7 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
               >
                 {Array.from({ length: 16 }, (_, index) => index + 1).map((count) => (
                   <option key={count} value={String(count)}>
-                    {count} {lang === "tr" ? "kişi" : count === 1 ? t.passenger : `${t.passenger}s`}
+                    {count} {lang === "tr" ? "kişi" : lang === "ru" ? "чел." : lang === "de" ? "Pers." : count === 1 ? t.passenger : `${t.passenger}s`}
                   </option>
                 ))}
               </select>
