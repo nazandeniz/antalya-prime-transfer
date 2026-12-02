@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowLeftRight, CalendarDays, MapPin, Search, Users } from "lucide-react";
 import { transferLocations } from "@/lib/fleet-pricing";
 import type { Language } from "@/lib/content-types";
+import { trackEvent } from "@/lib/analytics";
 
 type TransferSearchProps = {
   phone: string;
@@ -156,6 +157,13 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
       t.priceRequest,
     ].join("\n");
 
+    trackEvent("generate_lead", {
+      method: "whatsapp",
+      pickup,
+      destination,
+      passengers: Number(passengers),
+      language: lang,
+    });
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
