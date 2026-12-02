@@ -10,6 +10,9 @@ export const metadata: Metadata = {
     languages: {
       "tr-TR": "/",
       en: "/en/",
+      de: "/de/",
+      ru: "/ru/",
+      "x-default": "/",
       "x-default": "/",
     },
   },
