@@ -292,17 +292,141 @@ const dict = {
       privacy: "Privacy Policy (coming soon)",
     },
   },
-} satisfies Record<Language, LandingContent>;
+
+};
+
+const localizedDict: Record<Language, LandingContent> = {
+  ...dict,
+  de: {
+    ...dict.en,
+    nav: { services: "Leistungen", fleet: "Unsere Fahrzeuge", faq: "FAQ", contact: "Kontakt", whyChooseUs: "Warum wir?", destinations: "Reiseziele" },
+    hero: {
+      title: "Privater Flughafentransfer Antalya & VIP-Transfer",
+      subtitle: "Planen Sie Ihren privaten Transfer vom Flughafen Antalya zu Hotels und Urlaubsorten in Belek, Lara, Kemer, Side und Alanya. Komfortable Fahrzeuge, Flugüberwachung und persönliche Unterstützung rund um die Uhr.",
+      cta1: "WhatsApp-Anfrage",
+      cta2: "Jetzt anrufen",
+      caption: "Zuverlässiger Flughafentransfer Antalya · 24/7 erreichbar",
+    },
+    badges: ["Professionelle Fahrer", "24/7 Unterstützung", "Klare Preisangebote"],
+    services: {
+      title: "Unsere Leistungen",
+      items: dict.en.services.items.map((item, i) => ({
+        ...item,
+        title: ["Flughafentransfer", "Private Tagestouren", "Firmen- & Hoteltransfers"][i],
+        desc: [
+          "Privater Tür-zu-Tür-Transfer mit Flugüberwachung und abgestimmter Abholzeit.",
+          "Individuelle Ausflüge zu Perge, Aspendos, Side, Termessos und weiteren Zielen.",
+          "Individuelle Transferlösungen für Hotels, Reiseveranstalter und Veranstaltungen.",
+        ][i],
+      })),
+    },
+    fleet: {
+      ...dict.en.fleet,
+      title: "Unsere Fahrzeuge · Komfort für jede Gruppe",
+      note: "Klimatisierte Fahrzeuge mit verschiedenen Kapazitäten. Fahrzeug- und Gepäckverfügbarkeit bitte vor der Buchung bestätigen.",
+      viewImages: "Fahrzeug ansehen",
+      cars: dict.en.fleet.cars.map((car, i) => ({
+        ...car,
+        name: ["Vito Minivan (1–6 Fahrgäste)", "Maybach (1–4 Fahrgäste)", "Minibus (1–16 Fahrgäste)"][i],
+        features: [
+          ["Abholung am Flughafen", "Platz für bis zu 6 Koffer", "Kindersitz auf Anfrage", "USB, WLAN und TV"],
+          ["Abholung am Flughafen", "Platz für bis zu 6 Koffer", "Großzügiger Innenraum", "USB, WLAN und TV"],
+          ["Abholung am Flughafen", "Platz für bis zu 12 Koffer", "Ideal für Gruppen", "USB, WLAN und TV"],
+        ][i],
+      })),
+    },
+    faq: {
+      title: "Häufig gestellte Fragen",
+      items: [
+        { q: "Sind die Preise fest?", a: "Die Preise richten sich nach der Route und dem Fahrzeug. Den Gesamtpreis bestätigen wir vor der Buchung." },
+        { q: "Was passiert bei einer Flugverspätung?", a: "Bitte teilen Sie uns Ihre Flugdaten mit. Wir stimmen die Abholung anhand der Fluginformationen ab." },
+        { q: "Welche Zahlungsmethoden gibt es?", a: "Die verfügbaren Zahlungsmöglichkeiten werden bei der Angebotsbestätigung mitgeteilt." },
+        { q: "Erhalte ich eine Rechnung?", a: "Rechnungsdetails können bei der Buchungsanfrage mit unserem Team abgestimmt werden." },
+      ],
+    },
+    contact: {
+      ...dict.en.contact,
+      title: "Kontakt & Buchungsanfrage",
+      desc: "Kontaktieren Sie uns per WhatsApp, Telefon oder E-Mail.",
+      form_note: "Senden Sie Ihre Transferanfrage. Unser Team meldet sich mit Verfügbarkeit und Preisangaben.",
+      name: "Vor- und Nachname", emailLabel: "E-Mail-Adresse", sending: "Wird gesendet...",
+      success: "Nachricht gesendet.", successDesc: "Wir melden uns so bald wie möglich.",
+      error: "Nachricht konnte nicht gesendet werden.", errorDesc: "Bitte versuchen Sie es später erneut.",
+      message: "Ihre Nachricht", send: "Anfrage senden",
+    },
+    legal: { note: "Bedingungen und Stornierungsdetails werden vor der Buchung bestätigt.", kvkk: "Datenschutzhinweis", privacy: "Datenschutzerklärung" },
+  },
+  ru: {
+    ...dict.en,
+    nav: { services: "Услуги", fleet: "Наши автомобили", faq: "Вопросы", contact: "Контакты", whyChooseUs: "Почему мы?", destinations: "Направления" },
+    hero: {
+      title: "Индивидуальный трансфер из аэропорта Антальи и VIP-трансфер",
+      subtitle: "Закажите индивидуальный трансфер из аэропорта Антальи в отели и курортные районы Белек, Лара, Кемер, Сиде и Аланья. Комфортабельные автомобили, отслеживание рейса и поддержка при бронировании 24/7.",
+      cta1: "Написать в WhatsApp",
+      cta2: "Позвонить",
+      caption: "Надёжный трансфер из аэропорта Антальи · Поддержка 24/7",
+    },
+    badges: ["Профессиональные водители", "Поддержка 24/7", "Понятные условия"],
+    services: {
+      title: "Наши услуги",
+      items: dict.en.services.items.map((item, i) => ({
+        ...item,
+        title: ["Трансфер из аэропорта", "Индивидуальные экскурсии", "Трансферы для отелей и компаний"][i],
+        desc: [
+          "Индивидуальный трансфер от двери до двери с учётом информации о рейсе.",
+          "Индивидуальные поездки в Перге, Аспендос, Сиде, Термессос и другие места.",
+          "Транспортные решения для отелей, туристических агентств и мероприятий.",
+        ][i],
+      })),
+    },
+    fleet: {
+      ...dict.en.fleet,
+      title: "Наш автопарк · Комфорт для каждой поездки",
+      note: "Автомобили с кондиционером и разной вместимостью. Вместимость для пассажиров и багажа подтвердите перед бронированием.",
+      viewImages: "Посмотреть автомобиль",
+      cars: dict.en.fleet.cars.map((car, i) => ({
+        ...car,
+        name: ["Vito Minivan (1–6 пассажиров)", "Maybach (1–4 пассажира)", "Микроавтобус (1–16 пассажиров)"][i],
+        features: [
+          ["Встреча в аэропорту", "До 6 чемоданов", "Детское кресло по запросу", "USB, Wi-Fi и TV"],
+          ["Встреча в аэропорту", "До 6 чемоданов", "Просторный салон", "USB, Wi-Fi и TV"],
+          ["Встреча в аэропорту", "До 12 чемоданов", "Подходит для групп", "USB, Wi-Fi и TV"],
+        ][i],
+      })),
+    },
+    faq: {
+      title: "Часто задаваемые вопросы",
+      items: [
+        { q: "Цены фиксированные?", a: "Стоимость зависит от маршрута и выбранного автомобиля. Итоговую цену мы подтверждаем до бронирования." },
+        { q: "Что будет, если рейс задержится?", a: "Сообщите нам данные рейса. Мы согласуем время встречи с учётом информации о прибытии." },
+        { q: "Какие способы оплаты доступны?", a: "Доступные способы оплаты сообщим при подтверждении предложения." },
+        { q: "Можно получить счёт?", a: "Вопросы оформления счёта можно согласовать с нашей командой при запросе бронирования." },
+      ],
+    },
+    contact: {
+      ...dict.en.contact,
+      title: "Контакты и запрос бронирования",
+      desc: "Свяжитесь с нами через WhatsApp, по телефону или электронной почте.",
+      form_note: "Отправьте запрос на трансфер. Наша команда уточнит наличие автомобиля и стоимость.",
+      name: "Имя и фамилия", emailLabel: "Электронная почта", sending: "Отправка...",
+      success: "Сообщение отправлено.", successDesc: "Мы свяжемся с вами в ближайшее время.",
+      error: "Не удалось отправить сообщение.", errorDesc: "Пожалуйста, попробуйте позже.",
+      message: "Ваше сообщение", send: "Отправить запрос",
+    },
+    legal: { note: "Условия поездки и отмены подтверждаются до бронирования.", kvkk: "Уведомление о конфиденциальности", privacy: "Политика конфиденциальности" },
+  },
+};
+
 
 type LandingPageProps = {
   lang: Language;
 };
 
 export default function LandingPage({ lang }: LandingPageProps) {
-  const t = dict[lang];
+  const t = localizedDict[lang];
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "tr" ? "tr" : lang === "de" ? "de" : lang === "ru" ? "ru" : "en";
   }, [lang]);
 
   return (
