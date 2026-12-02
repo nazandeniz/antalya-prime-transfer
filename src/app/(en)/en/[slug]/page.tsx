@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: destination.en.description,
     alternates: {
       canonical,
-      languages: { "tr-TR": turkish, en: canonical },
+      languages: { "tr-TR": turkish, en: canonical, "x-default": turkish },
     },
     openGraph: {
       type: "website",
