@@ -1,3 +1,5 @@
+import type { Language } from "@/lib/content-types";
+
 type FooterProps = {
   company: {
     name: string;
@@ -5,7 +7,7 @@ type FooterProps = {
     phone: string;
     instagram: string;
   };
-  lang: "tr" | "en";
+  lang: Language;
 };
 
 export default function Footer({ company, lang }: FooterProps) {
