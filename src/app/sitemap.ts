@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const homepageLanguages = {
     "tr-TR": `${siteUrl}/`,
     en: `${siteUrl}/en/`,
+    "x-default": `${siteUrl}/`,
   };
 
   const homepageEntries: MetadataRoute.Sitemap = [
@@ -27,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const destinationEntries: MetadataRoute.Sitemap = destinations.flatMap((destination) => {
     const turkishUrl = `${siteUrl}/${destination.trSlug}/`;
     const englishUrl = `${siteUrl}/en/${destination.enSlug}/`;
-    const languages = { "tr-TR": turkishUrl, en: englishUrl };
+    const languages = { "tr-TR": turkishUrl, en: englishUrl, "x-default": turkishUrl };
 
     return [
       {
