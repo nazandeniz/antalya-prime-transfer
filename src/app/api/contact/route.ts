@@ -69,7 +69,7 @@ export async function POST(request: Request) {
   const name = typeof payload.name === "string" ? payload.name.trim() : "";
   const email = typeof payload.email === "string" ? payload.email.trim() : "";
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
-  const language = payload.language === "en" ? "en" : "tr";
+  const language = payload.language === "en" || payload.language === "de" || payload.language === "ru" ? payload.language : "tr";
 
   if (
     name.length < 2 ||
@@ -97,32 +97,26 @@ export async function POST(request: Request) {
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br />");
-  const subject =
-    language === "en"
-      ? "New website contact request"
-      : "Yeni web sitesi iletişim talebi";
+  const subject = {
+    tr: "Yeni web sitesi iletişim talebi",
+    en: "New website contact request",
+    de: "Neue Website-Anfrage",
+    ru: "Новая заявка с сайта",
+  }[language];
 
-  const html =
-    language === "en"
-      ? `
-        <h2>New contact request</h2>
-        <p><strong>Name:</strong> ${safeName}</p>
-        <p><strong>Email:</strong> ${safeEmail}</p>
-        <p><strong>Message:</strong></p>
-        <p>${safeMessage}</p>
-      `
-      : `
-        <h2>Yeni iletişim talebi</h2>
-        <p><strong>Ad Soyad:</strong> ${safeName}</p>
-        <p><strong>E-posta:</strong> ${safeEmail}</p>
-        <p><strong>Mesaj:</strong></p>
-        <p>${safeMessage}</p>
-      `;
+  const html = {
+    tr: `<h2>Yeni iletişim talebi</h2><p><strong>Ad Soyad:</strong> ${safeName}</p><p><strong>E-posta:</strong> ${safeEmail}</p><p><strong>Mesaj:</strong></p><p>${safeMessage}</p>`,
+    en: `<h2>New contact request</h2><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Message:</strong></p><p>${safeMessage}</p>`,
+    de: `<h2>Neue Kontaktanfrage</h2><p><strong>Name:</strong> ${safeName}</p><p><strong>E-Mail:</strong> ${safeEmail}</p><p><strong>Nachricht:</strong></p><p>${safeMessage}</p>`,
+    ru: `<h2>Новая заявка</h2><p><strong>Имя:</strong> ${safeName}</p><p><strong>Электронная почта:</strong> ${safeEmail}</p><p><strong>Сообщение:</strong></p><p>${safeMessage}</p>`,
+  }[language];
 
-  const text =
-    language === "en"
-      ? `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-      : `Ad Soyad: ${name}\nE-posta: ${email}\n\nMesaj:\n${message}`;
+  const text = {
+    tr: `Ad Soyad: ${name}\nE-posta: ${email}\n\nMesaj:\n${message}`,
+    en: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+    de: `Name: ${name}\nE-Mail: ${email}\n\nNachricht:\n${message}`,
+    ru: `Имя: ${name}\nЭлектронная почта: ${email}\n\nСообщение:\n${message}`,
+  }[language];
 
   try {
     const { data, error } = await resend.emails.send({
