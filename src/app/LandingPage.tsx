@@ -327,6 +327,7 @@ const localizedDict: Record<Language, LandingContent> = {
       viewImages: "Fahrzeug ansehen",
       cars: dict.en.fleet.cars.map((car, i) => ({
         ...car,
+        price: formatFleetPriceList((["vito", "maybach", "minibus"] as const)[i], "de"),
         name: ["Vito Minivan (1–6 Fahrgäste)", "Maybach (1–4 Fahrgäste)", "Minibus (1–16 Fahrgäste)"][i],
         features: [
           ["Abholung am Flughafen", "Platz für bis zu 6 Koffer", "Kindersitz auf Anfrage", "USB, WLAN und TV"],
@@ -386,6 +387,7 @@ const localizedDict: Record<Language, LandingContent> = {
       viewImages: "Посмотреть автомобиль",
       cars: dict.en.fleet.cars.map((car, i) => ({
         ...car,
+        price: formatFleetPriceList((["vito", "maybach", "minibus"] as const)[i], "ru"),
         name: ["Vito Minivan (1–6 пассажиров)", "Maybach (1–4 пассажира)", "Микроавтобус (1–16 пассажиров)"][i],
         features: [
           ["Встреча в аэропорту", "До 6 чемоданов", "Детское кресло по запросу", "USB, Wi-Fi и TV"],
