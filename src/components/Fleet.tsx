@@ -105,19 +105,7 @@ export default function Fleet({ t, lang }: FleetProps) {
 
           <div className="mt-8 grid md:grid-cols-3 gap-6">
             {t.fleet.cars.map((c, i) => {
-              const carName = c.name.toLowerCase();
-              let carKey = "";
-
-              if (carName.includes("vito")) {
-                carKey = "vito";
-              } else if (carName.includes("maybach")) {
-                carKey = "maybach";
-              } else if (
-                carName.includes("minibüs") ||
-                carName.includes("minibus")
-              ) {
-                carKey = "minibus";
-              }
+              const carKey = (["vito", "maybach", "minibus"] as const)[i] ?? "";
 
               const hasGallery =
                 Boolean(carKey) &&
@@ -159,9 +147,10 @@ export default function Fleet({ t, lang }: FleetProps) {
                     </ul>
 
                     <div className="mt-5 rounded-xl bg-slate-50 border border-slate-100 p-4">
-                      <details className="text-sm">
-                        <summary className="cursor-pointer font-semibold text-slate-800 underline decoration-dotted underline-offset-4">
-                          {lang === "tr" ? "Tüm rota başlangıç fiyatlarını gör" : lang === "de" ? "Alle Routenpreise anzeigen" : lang === "ru" ? "Показать цены по всем маршрутам" : "View starting prices for all routes"}
+                      <details className="text-sm" onClick={(event) => event.stopPropagation()}>
+                        <p className="font-semibold text-slate-900">{c.price.split("\n")[0]}</p>
+                        <summary className="mt-2 cursor-pointer font-semibold text-slate-700 underline decoration-dotted underline-offset-4">
+                          {lang === "tr" ? "Tüm rota fiyatlarını gör" : lang === "de" ? "Alle Routenpreise anzeigen" : lang === "ru" ? "Показать цены по всем маршрутам" : "View all route prices"}
                         </summary>
                         <p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-700">{c.price}</p>
                       </details>
