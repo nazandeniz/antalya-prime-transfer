@@ -54,12 +54,11 @@ const ui: Record<Language, {
 };
 
 export default function DestinationLandingPage({ destination, lang }: DestinationLandingPageProps) {
-  const isBaseLanguage = lang === "tr" || lang === "en";
-  const content = isBaseLanguage ? destination[lang] : getDestinationLocale(destination, lang);
+  const content = lang === "tr" ? destination.tr : lang === "en" ? destination.en : getDestinationLocale(destination, lang);
   const labels = ui[lang];
   const whatsappMessage = lang === "tr"
     ? `Merhaba, Antalya Havalimanı'ndan ${destination.name} transferi için fiyat ve müsaitlik bilgisi almak istiyorum.`
-    : labels.whatsapp + (lang === "en" ? ` Route: Antalya Airport to ${destination.name}.` : ` Ziel: ${destination.name}.`);
+    : labels.whatsapp + (lang === "en" ? ` Route: Antalya Airport to ${destination.name}.` : lang === "de" ? ` Ziel: ${destination.name}.` : ` Маршрут: аэропорт Антальи — ${destination.name}.`);
   const whatsappUrl = "https://wa.me/905378237524?text=" + encodeURIComponent(whatsappMessage);
   const locale = ({ tr: "tr-TR", en: "en-US", de: "de-DE", ru: "ru-RU" })[lang];
 
