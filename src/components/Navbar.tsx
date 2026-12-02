@@ -5,6 +5,13 @@ import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CompanyInfo, LandingContent, Language } from "@/lib/content-types";
 
+const languageOptions: { code: Language; label: string; href: string }[] = [
+  { code: "tr", label: "TR", href: "/" },
+  { code: "en", label: "EN", href: "/en/" },
+  { code: "de", label: "DE", href: "/de/" },
+  { code: "ru", label: "RU", href: "/ru/" },
+];
+
 type NavbarProps = {
   company: Pick<CompanyInfo, "name" | "city" | "phone">;
   lang: Language;
@@ -39,15 +46,16 @@ export default function Navbar({ company, lang, t }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={lang === "tr" ? "/en/" : "/"}
-            hrefLang={lang === "tr" ? "en" : "tr"}
-            aria-label={lang === "tr" ? "View English version" : "Türkçe sürümü görüntüle"}
-            className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium transition-all hover:border-[#D4AF37] hover:bg-amber-50 hover:text-[#D4AF37] hover:shadow-md"
-          >
-            <span className="mr-2" aria-hidden="true">文</span>
-            {lang === "tr" ? "EN" : "TR"}
-          </a>
+          <nav aria-label="Language selection" className="flex items-center gap-1 rounded-xl border border-slate-200 p-1">
+            {languageOptions.map((option) => (
+              <a key={option.code} href={option.href} hrefLang={option.code}
+                aria-current={lang === option.code ? "page" : undefined}
+                aria-label={option.code === "tr" ? "Türkçe" : option.code === "en" ? "English" : option.code === "de" ? "Deutsch" : "Русский"}
+                className={"rounded-lg px-2.5 py-1.5 text-xs font-semibold transition " + (lang === option.code ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100")}>
+                {option.label}
+              </a>
+            ))}
+          </nav>
 
           <a href={`tel:${company.phone.replace(/\s/g, "")}`}>
             <Button className="hidden rounded-xl bg-neutral-900 px-5 hover:bg-neutral-800 sm:flex">
