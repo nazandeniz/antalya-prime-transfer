@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     languages: {
       "tr-TR": "/",
       en: "/en/",
+      "x-default": "/",
     },
   },
   openGraph: {
