@@ -15,7 +15,7 @@ export default function EnglishRootLayout({
     <html lang="en">
       <body className={inter.className}>
         {children}
-        <GoogleAnalytics />
+        <GoogleAnalytics lang="en" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
