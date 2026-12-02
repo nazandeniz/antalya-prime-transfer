@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type Language = "tr" | "en";
+export type Language = "tr" | "en" | "de" | "ru";
 
 export type CompanyInfo = {
   name: string;
