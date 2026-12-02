@@ -2,6 +2,7 @@ import { Toaster } from "sonner";
 import "../globals.css";
 import { inter } from "@/lib/fonts";
 import { siteJsonLd } from "@/lib/site-schema";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 export { metadata } from "@/lib/site-metadata";
 
@@ -14,6 +15,7 @@ export default function TurkishRootLayout({
     <html lang="tr">
       <body className={inter.className}>
         {children}
+        <GoogleAnalytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
