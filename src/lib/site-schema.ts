@@ -27,22 +27,6 @@ export const siteJsonLd = {
         { "@type": "City", name: "Side" },
         { "@type": "City", name: "Alanya" },
       ],
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-          ],
-          opens: "00:00",
-          closes: "23:59",
-        },
-      ],
     },
     {
       "@type": "Organization",
