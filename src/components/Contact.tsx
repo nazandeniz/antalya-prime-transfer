@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
 import type { CompanyInfo, LandingContent, Language } from "@/lib/content-types";
+import { trackEvent } from "@/lib/analytics";
 
 type ContactProps = {
   company: CompanyInfo;
@@ -37,6 +38,7 @@ export default function Contact({ company, t, lang }: ContactProps) {
         return;
       }
 
+      trackEvent("form_submit", { form: "contact", language: lang });
       toast.success(t.contact.success, { description: t.contact.successDesc });
       setName("");
       setEmail("");
