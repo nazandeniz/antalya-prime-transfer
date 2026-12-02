@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LandingPage from "../../LandingPage";
 
 export const metadata: Metadata = {
-  title: "Трансфер из аэропорта Антальи | Antalya Prime Transfer",
+  title: "Трансфер из аэропорта Антальи",
   description: "Индивидуальный трансфер из аэропорта Антальи в Белек, Сиде, Лару, Кемер и Аланию. Выберите автомобиль и запросите стоимость поездки.",
   alternates: {
     canonical: "/ru/",
