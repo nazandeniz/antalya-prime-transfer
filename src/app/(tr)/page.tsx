@@ -13,7 +13,6 @@ export const metadata: Metadata = {
       de: "/de/",
       ru: "/ru/",
       "x-default": "/",
-      "x-default": "/",
     },
   },
   openGraph: {
