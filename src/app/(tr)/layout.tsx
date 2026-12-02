@@ -15,7 +15,7 @@ export default function TurkishRootLayout({
     <html lang="tr">
       <body className={inter.className}>
         {children}
-        <GoogleAnalytics />
+        <GoogleAnalytics lang="tr" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
