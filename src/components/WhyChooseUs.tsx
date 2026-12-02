@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 type WhyChooseUsProps = {
-  lang: "tr" | "en";
+  lang: Language;
 };
 
 const content = {
@@ -104,6 +104,32 @@ const content = {
         description:
           "Reach us anytime via WhatsApp or phone for instant assistance.",
       },
+    ],
+  },
+  de: {
+    label: "WARUM ANTALYA PRIME TRANSFER?",
+    title: "Warum Antalya Prime Transfer?",
+    description: "Planen Sie Ihre Fahrt mit professionellen Fahrern, komfortablen Fahrzeugen und klar bestätigten Transferangeboten.",
+    features: [
+      { icon: ShieldCheck, title: "Sicher unterwegs", description: "Fahrzeug- und Fahrerdetails können vor der Buchung mit unserem Team bestätigt werden." },
+      { icon: Plane, title: "Fluginformationen", description: "Teilen Sie uns Ihre Flugdaten mit, damit die Abholung abgestimmt werden kann." },
+      { icon: Clock3, title: "Unterstützung rund um die Uhr", description: "Kontaktieren Sie uns jederzeit über WhatsApp oder Telefon für Ihre Anfrage." },
+      { icon: BadgeCheck, title: "Klare Preisangebote", description: "Route, Fahrzeug und Gesamtpreis werden vor der Buchung bestätigt." },
+      { icon: Baby, title: "Kindersitze", description: "Kindersitze können bei der Anfrage angefragt und bestätigt werden." },
+      { icon: Headphones, title: "Persönlicher Support", description: "Unser Team unterstützt Sie bei Route, Fahrzeugwahl und Buchungsdetails." },
+    ],
+  },
+  ru: {
+    label: "ПОЧЕМУ ANTALYA PRIME TRANSFER?",
+    title: "Почему выбирают Antalya Prime Transfer?",
+    description: "Планируйте поездку с профессиональными водителями, комфортабельными автомобилями и заранее согласованными условиями.",
+    features: [
+      { icon: ShieldCheck, title: "Комфорт и безопасность", description: "Информацию об автомобиле и водителе можно уточнить у команды до бронирования." },
+      { icon: Plane, title: "Информация о рейсе", description: "Сообщите данные рейса, чтобы согласовать время встречи." },
+      { icon: Clock3, title: "Поддержка 24/7", description: "Свяжитесь с нами через WhatsApp или по телефону в любое время." },
+      { icon: BadgeCheck, title: "Понятная стоимость", description: "Маршрут, автомобиль и итоговая стоимость подтверждаются до бронирования." },
+      { icon: Baby, title: "Детские кресла", description: "Запросите детское кресло при оформлении заявки и уточните его наличие." },
+      { icon: Headphones, title: "Помощь при бронировании", description: "Наша команда поможет с маршрутом, выбором автомобиля и деталями поездки." },
     ],
   },
 };
