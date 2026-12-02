@@ -5,6 +5,7 @@ import { getDestinationLocale, getDestinationSlug } from "@/lib/destination-loca
 import { fleetVehicleSpecs, type FleetVehicleKey } from "@/lib/fleet-pricing";
 import type { Destination } from "@/lib/destinations";
 import type { Language } from "@/lib/content-types";
+import { trackEvent } from "@/lib/analytics";
 
 type DestinationLandingPageProps = { destination: Destination; lang: Language };
 
@@ -95,7 +96,7 @@ export default function DestinationLandingPage({ destination, lang }: Destinatio
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-semibold text-slate-950 transition hover:bg-[#1ebe5d]">
               <MessageCircle className="h-5 w-5" />{labels.quote}
             </a>
-            <a href="tel:+905378237524" className="inline-flex items-center rounded-xl border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-white/10">+90 537 823 75 24</a>
+            <a href="tel:+905378237524" onClick={() => trackEvent("contact_click", { method: "phone", destination: destination.name, language: lang })} className="inline-flex items-center rounded-xl border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-white/10">+90 537 823 75 24</a>
           </div>
         </section>
 
