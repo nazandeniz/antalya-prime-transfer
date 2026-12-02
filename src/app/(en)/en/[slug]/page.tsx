@@ -21,13 +21,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const canonical = `/en/${destination.enSlug}/`;
   const turkish = `/${destination.trSlug}/`;
+  const german = `/de/${getDestinationSlug(destination, "de")}/`;
+  const russian = `/ru/${getDestinationSlug(destination, "ru")}/`;
 
   return {
     title: destination.en.title,
     description: destination.en.description,
     alternates: {
       canonical,
-      languages: { "tr-TR": turkish, en: canonical, "x-default": turkish },
+      languages: { "tr-TR": turkish, en: canonical, de: german, ru: russian, "x-default": turkish },
     },
     openGraph: {
       type: "website",
