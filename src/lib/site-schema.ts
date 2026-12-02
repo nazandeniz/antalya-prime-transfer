@@ -8,7 +8,10 @@ export const siteJsonLd = {
       url: "https://antalyaprimetransfer.com/",
       logo: "https://antalyaprimetransfer.com/logo.png",
       description:
-        "Antalya Airport Transfer, VIP Airport Transfer, Hotel Transfer and Private Daily Tours with professional drivers and comfortable vehicles.",
+        "Private airport transfers from Antalya Airport to Belek, Lara, Kemer, Side, Alanya and destinations across Antalya. Request vehicle availability and a confirmed quote.",
+      telephone: "+905378237524",
+      email: "booking@antalyaprimetransfer.com",
+      sameAs: ["https://instagram.com/primetransfer_antalya"],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Antalya",
@@ -56,7 +59,7 @@ export const siteJsonLd = {
       publisher: {
         "@id": "https://antalyaprimetransfer.com/#organization",
       },
-      inLanguage: ["tr-TR", "en-US"],
+      inLanguage: ["tr-TR", "en", "de", "ru"],
     },
   ],
 } as const;
