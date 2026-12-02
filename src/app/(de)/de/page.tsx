@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LandingPage from "../../LandingPage";
 
 export const metadata: Metadata = {
-  title: "Privater Flughafentransfer Antalya | Antalya Prime Transfer",
+  title: "Privater Flughafentransfer Antalya",
   description: "Privater Flughafentransfer vom Flughafen Antalya nach Belek, Side, Lara, Kemer und Alanya. Fahrzeugoptionen und persönliche Transferangebote anfragen.",
   alternates: {
     canonical: "/de/",
