@@ -9,9 +9,12 @@ type FooterProps = {
 };
 
 export default function Footer({ company, lang }: FooterProps) {
-  const labels = lang === "tr"
-    ? { rights: "Tüm hakları saklıdır.", email: "E-posta", phone: "Telefon" }
-    : { rights: "All rights reserved.", email: "Email", phone: "Phone" };
+  const labels = {
+    tr: { rights: "Tüm hakları saklıdır.", email: "E-posta", phone: "Telefon" },
+    en: { rights: "All rights reserved.", email: "Email", phone: "Phone" },
+    de: { rights: "Alle Rechte vorbehalten.", email: "E-Mail", phone: "Telefon" },
+    ru: { rights: "Все права защищены.", email: "Электронная почта", phone: "Телефон" },
+  }[lang];
 
   return (
     <footer className="border-t border-[#D4AF37]/30 py-10">
