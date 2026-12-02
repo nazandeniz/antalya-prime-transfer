@@ -1,4 +1,4 @@
-export type SiteLanguage = "tr" | "en";
+export type SiteLanguage = "tr" | "en" | "de" | "ru";
 export type FleetVehicleKey = "vito" | "maybach" | "minibus";
 
 /** Shared vehicle capacities used by both language versions. */
@@ -70,12 +70,13 @@ export function formatFleetPriceList(
       language === "tr" ? "tr-TR" : "en-US",
     ).format(prices[vehicle]);
 
-    return language === "tr"
-      ? `Antalya Havalimanı → ${destination}: ${amount} TL`
-      : `Antalya Airport → ${destination}: from ${amount} TL`;
+    if (language === "tr") return `Antalya Havalimanı → ${destination}: ${amount} TL`;
+    if (language === "de") return `Flughafen Antalya → ${destination}: ab ${amount} TRY`;
+    if (language === "ru") return `Аэропорт Антальи → ${destination}: от ${amount} TRY`;
+    return `Antalya Airport → ${destination}: from ${amount} TRY`;
   });
 
-  lines.push(language === "tr" ? "Başlangıç fiyatlarıdır." : "Starting prices.");
+  lines.push(({ tr: "Başlangıç fiyatlarıdır.", en: "Starting prices.", de: "Es gelten Einstiegspreise.", ru: "Указаны начальные цены." })[language]);
   return lines.join("\n");
 }
 
@@ -83,6 +84,8 @@ export type TransferLocation = {
   value: string;
   tr: string;
   en: string;
+  de: string;
+  ru: string;
 };
 
 /**
@@ -90,13 +93,15 @@ export type TransferLocation = {
  * Kadriye and Boğazkent remain available as quote-only destinations.
  */
 export const transferLocations: readonly TransferLocation[] = [
-  { value: "Antalya Airport", tr: "Antalya Havalimanı", en: "Antalya Airport" },
-  { value: "Antalya City Center", tr: "Antalya Şehir Merkezi", en: "Antalya City Center" },
+  { value: "Antalya Airport", tr: "Antalya Havalimanı", en: "Antalya Airport", de: "Flughafen Antalya", ru: "Аэропорт Антальи" },
+  { value: "Antalya City Center", tr: "Antalya Şehir Merkezi", en: "Antalya City Center", de: "Stadtzentrum Antalya", ru: "Центр Антальи" },
   ...airportPrices.map(({ destination }) => ({
     value: destination,
     tr: destination,
     en: destination,
+    de: destination,
+    ru: destination,
   })),
-  { value: "Kadriye", tr: "Kadriye", en: "Kadriye" },
-  { value: "Boğazkent", tr: "Boğazkent", en: "Boğazkent" },
+  { value: "Kadriye", tr: "Kadriye", en: "Kadriye", de: "Kadriye", ru: "Кадрие" },
+  { value: "Boğazkent", tr: "Boğazkent", en: "Boğazkent", de: "Boğazkent", ru: "Богазкент" },
 ];
