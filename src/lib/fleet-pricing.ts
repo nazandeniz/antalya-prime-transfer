@@ -67,7 +67,7 @@ export function formatFleetPriceList(
 ): string {
   const lines = airportPrices.map(({ destination, ...prices }) => {
     const amount = new Intl.NumberFormat(
-      language === "tr" ? "tr-TR" : "en-US",
+      ({ tr: "tr-TR", en: "en-US", de: "de-DE", ru: "ru-RU" })[language],
     ).format(prices[vehicle]);
 
     if (language === "tr") return `Antalya Havalimanı → ${destination}: ${amount} TL`;
