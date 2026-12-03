@@ -11,7 +11,6 @@ import FAQ from "@/components/FAQ";
 import DestinationLinks from "@/components/DestinationLinks";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import WhyChooseUs from "@/components/WhyChooseUs";
 import { fleetVehicleSpecs, formatFleetPriceList } from "@/lib/fleet-pricing";
 import type { Language, LandingContent } from "@/lib/content-types";
 
@@ -442,7 +441,6 @@ export default function LandingPage({ lang }: LandingPageProps) {
         <Fleet t={t} lang={lang} />
         <FAQ t={t} />
         <Contact company={company} t={t} lang={lang} />
-        <WhyChooseUs lang={lang} />
       </main>
       <Footer company={company} lang={lang} />
     </div>
