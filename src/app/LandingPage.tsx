@@ -145,13 +145,7 @@ const dict = {
       send: "Gönder",
     },
 
-    legal: {
-      note: "*Ücretsiz iptal, araç çıkışına 12 saat kalaya kadar geçerlidir.",
-
-      kvkk: "KVKK Aydınlatma Metni (hazırlanıyor)",
-
-      privacy: "Gizlilik Politikası (hazırlanıyor)",
-    },
+    legal: { kvkk: "KVKK Aydınlatma Metni (geçici sürüm)" },
   },
 
   en: {
@@ -283,13 +277,7 @@ const dict = {
       send: "Send",
     },
 
-    legal: {
-      note: "*Free cancellation until 12h before vehicle dispatch.",
-
-      kvkk: "Data Protection Notice (coming soon)",
-
-      privacy: "Privacy Policy (coming soon)",
-    },
+    legal: { kvkk: "Personal Data Protection Notice (KVKK)" },
   },
 
 };
@@ -354,7 +342,7 @@ const localizedDict: Record<Language, LandingContent> = {
       error: "Nachricht konnte nicht gesendet werden.", errorDesc: "Bitte versuchen Sie es später erneut.",
       message: "Ihre Nachricht", send: "Anfrage senden",
     },
-    legal: { note: "Bedingungen und Stornierungsdetails werden vor der Buchung bestätigt.", kvkk: "Datenschutzhinweis", privacy: "Datenschutzerklärung" },
+    legal: { kvkk: "Datenschutzhinweis (KVKK)" },
   },
   ru: {
     ...dict.en,
@@ -414,7 +402,7 @@ const localizedDict: Record<Language, LandingContent> = {
       error: "Не удалось отправить сообщение.", errorDesc: "Пожалуйста, попробуйте позже.",
       message: "Ваше сообщение", send: "Отправить запрос",
     },
-    legal: { note: "Условия поездки и отмены подтверждаются до бронирования.", kvkk: "Уведомление о конфиденциальности", privacy: "Политика конфиденциальности" },
+    legal: { kvkk: "Уведомление об обработке персональных данных (KVKK)" },
   },
 };
 
