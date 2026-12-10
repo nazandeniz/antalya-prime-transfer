@@ -68,8 +68,6 @@ export type LandingContent = {
     send: string;
   };
   legal: {
-    note: string;
     kvkk: string;
-    privacy: string;
   };
 };

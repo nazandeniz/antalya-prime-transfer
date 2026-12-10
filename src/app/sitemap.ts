@@ -38,5 +38,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   });
 
-  return [...homepageEntries, ...destinationEntries];
+  const noticeLanguages = {
+    "tr-TR": siteUrl + "/kvkk/",
+    en: siteUrl + "/en/privacy-notice/",
+    de: siteUrl + "/de/datenschutzhinweise/",
+    ru: siteUrl + "/ru/uvedomlenie-o-personalnyh-dannyh/",
+    "x-default": siteUrl + "/kvkk/",
+  };
+
+  const legalContentUpdatedAt = new Date("2026-12-10T00:00:00.000Z");
+  const noticeEntries: MetadataRoute.Sitemap = [
+    noticeLanguages["tr-TR"],
+    noticeLanguages.en,
+    noticeLanguages.de,
+    noticeLanguages.ru,
+  ].map((url) => ({
+    url,
+    lastModified: legalContentUpdatedAt,
+    changeFrequency: "yearly" as const,
+    priority: 0.3,
+    alternates: { languages: noticeLanguages },
+  }));
+
+  return [...homepageEntries, ...destinationEntries, ...noticeEntries];
 }

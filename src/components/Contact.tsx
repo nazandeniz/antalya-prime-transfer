@@ -14,6 +14,13 @@ type ContactProps = {
   lang: Language;
 };
 
+const legalNoticeUrls: Record<Language, string> = {
+  tr: "/kvkk/",
+  en: "/en/privacy-notice/",
+  de: "/de/datenschutzhinweise/",
+  ru: "/ru/uvedomlenie-o-personalnyh-dannyh/",
+};
+
 export default function Contact({ company, t, lang }: ContactProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -138,6 +145,11 @@ export default function Contact({ company, t, lang }: ContactProps) {
                   {loading ? t.contact.sending : t.contact.send}
                 </Button>
                 <p className="mt-1 text-xs text-slate-500">{t.contact.form_note}</p>
+                <p className="text-xs leading-5 text-slate-500">
+                  <a className="font-medium text-slate-700 underline decoration-[#D4AF37] underline-offset-4" href={legalNoticeUrls[lang]}>
+                    {t.legal.kvkk}
+                  </a>
+                </p>
               </form>
             </CardContent>
           </Card>
@@ -145,12 +157,6 @@ export default function Contact({ company, t, lang }: ContactProps) {
 
         <div className="mt-8 text-xs text-slate-500">
           <div>{company.name} • {company.city}</div>
-          <div>
-            <span>{t.legal.kvkk}</span>
-            {" • "}
-            <span>{t.legal.privacy}</span>
-            {" — "}{t.legal.note}
-          </div>
         </div>
       </div>
     </section>
