@@ -11,7 +11,7 @@ export const siteJsonLd = {
         "Private airport transfers from Antalya Airport to Belek, Lara, Kemer, Side, Alanya and destinations across Antalya. Request vehicle availability and a confirmed quote.",
       telephone: "+905378237524",
       email: "booking@antalyaprimetransfer.com",
-      sameAs: ["https://instagram.com/primetransfer_antalya"],
+      sameAs: ["https://instagram.com/antalyaprime"],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Antalya",
