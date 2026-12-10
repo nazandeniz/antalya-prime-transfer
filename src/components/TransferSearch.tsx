@@ -162,6 +162,7 @@ export default function TransferSearch({ phone, lang }: TransferSearchProps) {
       pickup,
       destination,
       passengers: Number(passengers),
+      transfer_date: date,
       language: lang,
     });
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;

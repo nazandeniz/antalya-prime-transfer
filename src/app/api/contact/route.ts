@@ -29,18 +29,77 @@ function isValidEmail(value: string): boolean {
   return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+async function readLimitedBody(request: Request): Promise<string | null> {
+  if (!request.body) return null;
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_BODY_BYTES) {
+        await reader.cancel();
+        throw new RangeError("Request body exceeds the allowed size.");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  return new TextDecoder().decode(body);
+}
+
 export async function POST(request: Request) {
-  const contentLength = Number(request.headers.get("content-length") ?? "0");
-  if (contentLength > MAX_BODY_BYTES) {
+  const contentLength = request.headers.get("content-length");
+  if (contentLength !== null) {
+    const declaredLength = Number(contentLength);
+    if (!Number.isSafeInteger(declaredLength) || declaredLength < 0) {
+      return Response.json(
+        { success: false, error: "Invalid request size." },
+        { status: 400 },
+      );
+    }
+    if (declaredLength > MAX_BODY_BYTES) {
+      return Response.json(
+        { success: false, error: "Request is too large." },
+        { status: 413 },
+      );
+    }
+  }
+
+  let bodyText: string | null;
+  try {
+    bodyText = await readLimitedBody(request);
+  } catch (error) {
+    if (error instanceof RangeError) {
+      return Response.json(
+        { success: false, error: "Request is too large." },
+        { status: 413 },
+      );
+    }
     return Response.json(
-      { success: false, error: "Request is too large." },
-      { status: 413 },
+      { success: false, error: "Unable to read request body." },
+      { status: 400 },
     );
   }
 
   let parsedBody: unknown;
   try {
-    parsedBody = await request.json();
+    parsedBody = JSON.parse(bodyText ?? "");
   } catch {
     return Response.json(
       { success: false, error: "Invalid request body." },
@@ -69,7 +128,10 @@ export async function POST(request: Request) {
   const name = typeof payload.name === "string" ? payload.name.trim() : "";
   const email = typeof payload.email === "string" ? payload.email.trim() : "";
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
-  const language = payload.language === "en" || payload.language === "de" || payload.language === "ru" ? payload.language : "tr";
+  const language =
+    payload.language === "en" || payload.language === "de" || payload.language === "ru"
+      ? payload.language
+      : "tr";
 
   if (
     name.length < 2 ||
@@ -122,6 +184,7 @@ export async function POST(request: Request) {
     const { data, error } = await resend.emails.send({
       from: FROM,
       to: TO,
+      replyTo: email,
       subject,
       html,
       text,
