@@ -13,7 +13,7 @@ export const COMPANY = {
 
   email: "booking@antalyaprimetransfer.com",
 
-  instagram: "https://instagram.com/antalyaprimeviptransfer",
+  instagram: "https://instagram.com/antalyaprime",
 
   priceRange: "€€",
 
