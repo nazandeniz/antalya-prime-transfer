@@ -55,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ].map((url) => ({
     url,
     lastModified: legalContentUpdatedAt,
-    changeFrequency: "yearly",
+    changeFrequency: "yearly" as const,
     priority: 0.3,
     alternates: { languages: noticeLanguages },
   }));
