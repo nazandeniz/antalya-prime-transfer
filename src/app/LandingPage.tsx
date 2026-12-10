@@ -20,7 +20,7 @@ const company = {
   phone: "+90 537 823 75 24",
   whatsapp: "https://wa.me/905378237524",
   email: "booking@antalyaprimetransfer.com",
-  instagram: "https://instagram.com/primetransfer_antalya",
+  instagram: "https://instagram.com/antalyaprime",
 };
 
 const dict = {
