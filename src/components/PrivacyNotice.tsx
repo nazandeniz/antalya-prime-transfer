@@ -381,16 +381,38 @@ const copy: Record<Language, NoticeCopy> = {
 
 export default function PrivacyNotice({ lang }: { lang: Language }) {
   const t = copy[lang];
+  const languageLinks = [
+    { code: "tr" as const, label: "TR", href: "/kvkk/", name: "Türkçe" },
+    { code: "en" as const, label: "EN", href: "/en/privacy-notice/", name: "English" },
+    { code: "de" as const, label: "DE", href: "/de/datenschutzhinweise/", name: "Deutsch" },
+    { code: "ru" as const, label: "RU", href: "/ru/uvedomlenie-o-personalnyh-dannyh/", name: "Русский" },
+  ];
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white px-4 py-12 text-slate-800 sm:py-16">
       <article className="mx-auto max-w-4xl">
-        <a
-          href={lang === "tr" ? "/" : lang === "en" ? "/en/" : lang === "de" ? "/de/" : "/ru/"}
-          className="inline-flex rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-[#D4AF37] hover:text-slate-950"
-        >
-          {lang === "tr" ? "← Ana sayfaya dön" : lang === "de" ? "← Zur Startseite" : lang === "ru" ? "← На главную" : "← Back to home"}
-        </a>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <a
+            href={lang === "tr" ? "/" : lang === "en" ? "/en/" : lang === "de" ? "/de/" : "/ru/"}
+            className="inline-flex rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-[#D4AF37] hover:text-slate-950"
+          >
+            {lang === "tr" ? "← Ana sayfaya dön" : lang === "de" ? "← Zur Startseite" : lang === "ru" ? "← На главную" : "← Back to home"}
+          </a>
+          <nav aria-label={lang === "tr" ? "Dil seçimi" : lang === "de" ? "Sprachauswahl" : lang === "ru" ? "Выбор языка" : "Language selection"} className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1">
+            {languageLinks.map((item) => (
+              <a
+                key={item.code}
+                href={item.href}
+                hrefLang={item.code}
+                aria-label={item.name}
+                aria-current={lang === item.code ? "page" : undefined}
+                className={"rounded-lg px-2.5 py-1.5 text-xs font-semibold transition " + (lang === item.code ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100")}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
 
         <header className="mt-8 border-b border-[#D4AF37]/40 pb-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A7625]">
